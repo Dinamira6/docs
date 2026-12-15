@@ -201,7 +201,3 @@ html[data-current-path="/"] [data-layout-item="footer"]{display:none}
 .ia-search span:not(.ia-b1){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* En sombre, la prose ajoute un filet orange sous les liens : les cartes gardent leur bordure */
 .ia-card{border:4px solid var(--ia-card-border) !important}
-
-/* Vidéo d'introduction de l'accueil : cadre de carte Molo */
-.ia-video{display:block;width:100%;aspect-ratio:16/9;background:#141413;border:4px solid var(--ia-card-border);box-shadow:var(--ia-sh);border-radius:var(--ia-r-card) !important;margin:0}
-@supports (corner-shape:squircle){.ia-video{border-radius:var(--ia-r-card-sq) !important;corner-shape:squircle}}

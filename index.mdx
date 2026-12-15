@@ -9,46 +9,57 @@ Elle ne décrit pas une méthode IA à part. Elle décrit une façon de concevoi
 
 Les exemples viennent d'un projet mené avec Orange, de septembre à décembre 2026, sur la prévention des arnaques qui visent les seniors.
 
-## Un projet type, phase par phase
+## Un projet type, étape par étape
 
-La frise suit les quatre temps du framework d'Orange. Chaque étape indique si l'IA y est utile ou non.
+La frise suit le cycle de vie produit d'Orange. Le projet couvre la phase **Discovery** : vérifier que le problème existe, puis que la solution intéresse la cible. Les phases suivantes sont hors périmètre. Chaque étape indique si l'IA y est utile ou non.
 
 ```mermaid
 flowchart LR
-  subgraph D["Discover"]
-    D1["Démarrer"] --> D2["Recherche et veille"] --> D3["Entretiens et synthèse"]
+  I["Idée"] -->|Go to Discover| DISC
+  subgraph DISC["Discovery"]
+    direction LR
+    subgraph P["Problem validation"]
+      P1["Démarrer"] --> P2["Recherche et veille"] --> P3["Entretiens et synthèse"]
+    end
+    subgraph S["Solution validation"]
+      S1["Idéation"] --> S2["Développer un concept"] --> S3["Cadrer un prototype"] --> S4["Prototyper"] --> S5["Tester"] --> S6["Présenter"]
+    end
+    subgraph T["Technical validation"]
+      T1["À compléter"]
+    end
+    P --> S
+    S --> T
   end
-  subgraph E["Explore"]
-    E1["Idéation"] --> E2["Développer un concept"] --> E3["Cadrer un prototype"] --> E4["Prototyper"] --> E5["Tester"] --> E6["Présenter"]
-  end
-  subgraph L["Launch"]
-    L1["À compléter"]
-  end
-  subgraph S["Scale"]
-    S1["À compléter"]
-  end
-  D --> E --> L --> S
+  DISC -->|Go to Explore| DEF["Definition"]
+  DEF -->|Go to Build| DEV["Product development"]
+  DEV -->|Go to Launch| RUN["Run"]
   classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
   classDef sansia fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
   classDef vide fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
-  class D1,D2,D3,E2,E3,E4,E6 ia
-  class E1 sansia
-  class E5,L1,S1 vide
+  classDef hors fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C,stroke-dasharray:4 3
+  class P1,P2,P3,S2,S3,S4,S6 ia
+  class I,S1 sansia
+  class S5,T1 vide
+  class DEF,DEV,RUN hors
 ```
 
 <Note>
-En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter.
+En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter. En pointillés : hors périmètre du projet. Les flèches nommées « Go to… » sont les portes : le moment où l'on décide de passer, ou non, à la phase suivante.
 </Note>
 
-Cliquez sur une phase pour voir ses étapes et les articles liés.
+Cliquez sur une étape pour voir ce qu'elle contient et les articles liés.
 
 <AccordionGroup>
-  <Accordion title="Discover">
+  <Accordion title="Problem validation">
+    Vérifier que le problème existe et qu'il compte pour la cible.
+
     - **Démarrer** · IA utile · [Démarrer un projet avec l'IA](/bases/demarrer)
     - **Recherche et veille** · IA utile · [Recherche et veille](/activites/recherche-et-veille)
     - **Entretiens et synthèse** · IA utile pour transcrire et croiser, pas pour mener l'entretien · [Entretiens et synthèse](/activites/entretiens-et-synthese)
   </Accordion>
-  <Accordion title="Explore">
+  <Accordion title="Solution validation">
+    Vérifier que la solution intéresse la cible, avec des maquettes rapides.
+
     - **Idéation** · sans IA · [Idéation](/activites/ideation)
     - **Développer un concept** · IA utile, si elle questionne au lieu d'interpréter · [Développer un concept](/activites/developper-un-concept)
     - **Cadrer un prototype** · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
@@ -56,17 +67,19 @@ Cliquez sur une phase pour voir ses étapes et les articles liés.
     - **Tester** · À compléter · [Tester](/activites/tester)
     - **Présenter** · IA utile · [Présenter](/activites/presenter)
   </Accordion>
-  <Accordion title="Launch">
+  <Accordion title="Technical validation">
+    Vérifier que la solution est faisable techniquement.
+
     À compléter.
   </Accordion>
-  <Accordion title="Scale">
-    À compléter.
+  <Accordion title="Definition, Product development, Run">
+    Hors périmètre du projet. Ces phases couvrent la validation du modèle économique, la construction du produit, puis son déploiement et son suivi.
   </Accordion>
 </AccordionGroup>
 
 ## Comment lire cette documentation
 
-Les articles sont rangés en quatre catégories. Chacun commence par une fiche : les phases où il sert, si l'IA y est utile, ses thèmes et son temps de lecture.
+Les articles sont rangés en quatre catégories. Chacun commence par une fiche : les étapes où il sert, si l'IA y est utile, ses thèmes et son temps de lecture.
 
 <CardGroup cols={2}>
   <Card title="1. Les bases" href="/bases/demarrer">

@@ -14,7 +14,9 @@
     "groups": [
       {
         "group": "Accueil",
-        "pages": ["index"]
+        "pages": [
+          "index"
+        ]
       },
       {
         "group": "1. Les bases",
@@ -54,8 +56,7 @@
         "pages": [
           "ressources/modeles-de-prompts",
           "ressources/fiches-types",
-          "ressources/glossaire",
-          "ressources/retours-d-experience"
+          "ressources/glossaire"
         ]
       }
     ]

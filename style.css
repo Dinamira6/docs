@@ -1,0 +1,67 @@
+/* Fiche d'en-tête : phase, IA, thèmes, lecture */
+.fiche {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.45rem 1.25rem;
+  align-items: center;
+  margin: 0.25rem 0 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(140, 140, 140, 0.25);
+  font-size: 0.85rem;
+}
+.fiche-label {
+  color: #8C8C8C;
+}
+.fiche-valeurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(140, 140, 140, 0.14);
+  color: inherit;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.tag-ia {
+  background: #FF5A20;
+  color: #FFFFFF;
+}
+.tag-sans {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Encadré d'exemple, séparé du texte général */
+.exemple {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.25rem 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(140, 140, 140, 0.1);
+  border-left: 3px solid #8C8C8C;
+}
+.exemple > p:first-child {
+  margin-top: 0;
+}
+.exemple-titre {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8C8C8C;
+  margin-bottom: 0.25rem;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  margin: 0.5rem 0 0.25rem;
+}
+.legende {
+  font-size: 0.8rem;
+  color: #8C8C8C;
+  margin-top: 0;
+}

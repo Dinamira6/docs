@@ -1,34 +1,65 @@
 ---
 title: "Créer son espace de travail IA"
-description: "Un dossier partagé qui rassemble tout ce que l'IA doit savoir d'un projet, pour lui donner à chaque fois un contexte à jour."
+description: "Un endroit où vit tout ce que l'IA doit savoir d'un projet, pour lui donner à chaque fois le même contexte, à jour."
 ---
 
-**Phases :** Discover · Explore · Launch · Scale · **IA**
+<div className="fiche">
+  <span className="fiche-label">Phases</span><span className="fiche-valeurs"><span className="tag">Discover</span><span className="tag">Explore</span><span className="tag">Launch</span><span className="tag">Scale</span></span>
+  <span className="fiche-label">IA</span><span className="fiche-valeurs"><span className="tag tag-ia">utile</span></span>
+  <span className="fiche-label">Thèmes</span><span className="fiche-valeurs"><span className="tag">Contexte</span><span className="tag">Travail en équipe</span><span className="tag">Confidentialité</span></span>
+  <span className="fiche-label">Lecture</span><span className="fiche-valeurs"><span>8 min</span></span>
+</div>
 
-Un espace de travail IA est un dossier partagé qui rassemble tout ce que l'IA doit savoir d'un projet, pour lui donner à chaque fois un contexte à jour. Cette page explique pourquoi en créer un, quoi y mettre, comment choisir sa solution et comment construire la sienne.
+Un espace de travail IA rassemble au même endroit tout ce que l'IA doit savoir d'un projet. L'équipe l'alimente au fil des séances, et en tire à chaque fois un contexte à jour à donner à n'importe quelle IA.
 
-L'exemple suivi tout au long est Pulpe, le carnet de projet testé par une équipe de quatre designers de fin septembre à mi-décembre 2026, sur un projet mené avec Orange.
+Il n'existe pas d'espace de travail parfait : le bon dépend des besoins de l'équipe. Cet article explique à quoi il sert, ce qu'il doit contenir, et comment choisir ses caractéristiques.
 
-## Pourquoi un espace de travail IA
+<video className="video" src="/videos/principe-espace-de-travail.mp4" autoPlay muted loop playsInline controls></video>
+<p className="legende">Le principe en 30 secondes, sans son.</p>
+
+## À quoi ça sert
 
 Sans contexte partagé, l'IA repart de zéro à chaque conversation, et chaque membre de l'équipe le lui redonne à sa façon. Les réponses divergent, et l'IA comble les trous en inventant.
 
-Le problème grandit dans un projet d'équipe :
+Le contexte se perd à quatre moments :
 
-- **on change de conversation :** l'IA ne se souvient pas de la précédente ;
-- **on change d'IA :** ce qu'une IA savait, l'autre l'ignore ;
-- **on change de personne :** celui qui reprend le sujet n'a pas l'historique ;
-- **on oublie :** au moment de présenter sa méthode, plus personne ne se rappelle quel prompt a donné quoi.
+- **une nouvelle conversation :** l'IA ne se souvient pas de la précédente ;
+- **une autre IA :** ce qu'une IA savait, l'autre l'ignore ;
+- **une autre personne :** celle qui reprend le sujet n'a pas l'historique ;
+- **le jour de la présentation :** plus personne ne sait quel prompt a donné quoi.
 
-Un espace de travail IA répond aux quatre à la fois : l'équipe l'alimente au fil des séances, et en tire un contexte à jour à donner à n'importe quelle IA.
+Un espace de travail répond aux quatre à la fois.
+
+## Quand l'utiliser
+
+- Dès la première séance d'un projet, avant que les échanges avec l'IA ne s'éparpillent.
+- Dès que plus d'une personne travaille avec l'IA sur le même projet.
+- Quand l'équipe utilise plusieurs IA selon les tâches.
+
+## Comment faire
+
+### Ce qu'il doit contenir
+
+Une règle d'or : tout ce que l'IA doit lire vit au même endroit. Cinq briques suffisent.
+
+| Brique | Ce qu'on y met |
+| --- | --- |
+| Le projet | Le brief, la cible, les contraintes, les décisions prises |
+| Les consignes pour l'IA | Comment elle doit travailler : ne rien inventer, écrire « À compléter » quand une information manque, poser des questions |
+| Le journal des séances | Ce qu'on a fait, produit, gardé, et chaque usage de l'IA |
+| Les prompts | Ceux qui ont marché, pour les réutiliser |
+| Les documents | Comptes rendus, transcriptions, fichiers de référence. Ce qui est couvert par un NDA reste dehors |
+
+Chaque usage de l'IA se note en cinq temps : le prompt, le résultat brut, la critique, ce qu'on a transformé, la décision. C'est ce qui permet ensuite d'expliquer sa méthode, et pas seulement son résultat. Voir les [fiches types](/ressources/fiches-types).
+
+On ne donne jamais l'espace lui-même à l'IA : on lui donne le contexte qu'on en tire. L'IA propose, l'équipe critique, décide, et consigne ce qu'elle garde.
 
 ```mermaid
 flowchart LR
-  EQ["L'équipe"] -- "alimente à chaque séance" --> ES["L'espace de travail"]
-  ES -- "on en tire" --> CX["Un contexte à jour"]
-  CX -- "donné à n'importe quelle IA" --> IA["L'IA"]
+  EQ["L'équipe"] -- "alimente" --> ES["L'espace"]
+  ES -- "on en tire" --> CX["Le contexte à jour"]
+  CX --> IA["N'importe quelle IA"]
   IA -- "propose" --> EQ
-  EQ -- "critique et consigne ce qu'elle garde" --> ES
   classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
   classDef espace fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
   classDef neutre fill:#F3F3F1,stroke:#8C8C8C,color:#0F0F0F
@@ -37,103 +68,87 @@ flowchart LR
   class CX,IA neutre
 ```
 
-## Ce qu'il doit contenir
+### Choisir ses caractéristiques selon ses besoins
 
-Une règle d'or : tout ce que l'IA doit lire vit au même endroit. Cinq briques suffisent.
-
-| Brique | À quoi elle sert | Dans Pulpe |
-| --- | --- | --- |
-| Le projet | Le brief, la cible, les contraintes, les décisions prises | Un fichier projet, et un fichier des phases généré automatiquement |
-| Les instructions pour l'IA | Comment elle doit travailler : ne rien inventer, écrire « À compléter » quand une information manque, poser des questions | Un fichier d'instructions, et un fichier « À lire en premier » pour les IA qui lisent les dossiers |
-| Le journal des séances | Ce qu'on a fait, produit, gardé, et chaque usage de l'IA | Une page par séance, toujours sur le même modèle |
-| La bibliothèque de prompts | Les prompts qui ont marché, pour les réutiliser | Un dossier d'outils |
-| Les documents | Comptes rendus, transcriptions, fichiers de référence | Des dossiers de documents, de fichiers et de médias |
-
-Chaque usage de l'IA se note en cinq temps : le prompt, le résultat brut, l'analyse critique, ce qu'on a transformé, la décision. Voir les [fiches types](/ressources/fiches-types).
-
-L'espace n'est jamais donné tel quel à l'IA : l'équipe en tire un contexte à jour, critique ce que l'IA propose, et consigne ce qu'elle garde.
-
-## Choisir sa solution
-
-Aucune solution du marché ne fait tout : la plupart enferment le contexte dans une seule IA ou un seul compte. Avant de choisir, cinq questions :
+Aucune solution ne fait tout. Avant de choisir, cinq questions :
 
 1. **Où sont les données ?** Sur l'ordinateur de l'équipe, ou chez l'éditeur de l'outil.
-2. **Est-ce compatible avec la confidentialité du projet ?** Avec un NDA, rien de couvert ne doit partir vers une IA en ligne. Si l'entreprise a un outil d'IA interne sécurisé, c'est lui qu'il faut utiliser.
+2. **Est-ce compatible avec la confidentialité du projet ?** Avec un NDA, rien de couvert ne part vers une IA en ligne. Si l'entreprise a un outil d'IA interne sécurisé, on l'utilise.
 3. **Toute l'équipe peut-elle y accéder ?** Mêmes droits, même système (Mac, Windows), même abonnement.
-4. **Marche-t-il avec plusieurs IA ?**
+4. **Marche-t-il avec plusieurs IA ?** Une équipe en utilise souvent plusieurs selon les tâches.
 5. **Combien coûte-t-il pour toute l'équipe ?**
 
-| Famille | Exemples | Données | Partage en équipe | Plusieurs IA | Coût | Limite principale |
-| --- | --- | --- | --- | --- | --- | --- |
-| Projets des assistants IA | Claude, ChatGPT, Gemini (Gems), Mistral Vibe | Chez l'éditeur de l'IA | Selon l'outil : ChatGPT dès l'offre gratuite, Claude en Team et Enterprise, un Gem par compte Google | Non | Inclus dans l'abonnement de l'assistant | Le contexte reste enfermé dans un seul assistant ; la mémoire est propre à chaque personne |
-| Carnets de sources | NotebookLM (Google) | Chez Google | Oui | Non | Gratuit avec un compte Google, offres payantes pour plus de limites | Pensé pour interroger des documents, pas pour suivre un projet ; 50 sources par carnet en version de base |
-| Documentation avec IA intégrée | Notion | Chez Notion | Oui, c'est sa force | En partie | IA complète dans l'offre Business, 20 $ par personne et par mois en annuel | Payant pour toute l'équipe ; contexte lié à l'outil |
-| Dossier local donné à l'IA | Pulpe | Sur l'ordinateur, ou dans le cloud de synchronisation choisi | À organiser soi-même | Oui | Gratuit | Partage et discipline reposent sur l'équipe |
+Chaque réponse a sa contrepartie. Un espace gardé sur l'ordinateur protège la confidentialité, mais son partage est à organiser soi-même. Un outil en ligne se partage tout seul, mais les données sont chez l'éditeur, et le contexte reste souvent lié à une seule IA.
 
-Sources consultées le 14 décembre 2026 (liens : À compléter). Les offres changent vite : vérifier avant de choisir.
+| Famille | Exemples | Données | Partage en équipe | Plusieurs IA | Coût |
+| --- | --- | --- | --- | --- | --- |
+| Projets des assistants IA | Claude, ChatGPT, Gemini (Gems), Mistral | Chez l'éditeur | Selon l'outil : ChatGPT dès l'offre gratuite, Claude en Team et Enterprise, un Gem par compte Google | Non | Inclus dans l'abonnement |
+| Carnets de sources | NotebookLM | Chez Google | Oui | Non | Gratuit, offres payantes pour plus de limites |
+| Documentation avec IA intégrée | Notion | Chez Notion | Oui | En partie | IA complète dans l'offre Business, 20 $ par personne et par mois en annuel |
+| Dossier de fichiers donné à l'IA | Un dossier local ou synchronisé | Sur l'ordinateur | À organiser soi-même | Oui | Gratuit |
 
-## Construire son espace pas à pas
+Sources consultées le 14 décembre 2026 : [partage des projets Claude et ChatGPT](https://sagnikbhattacharya.com/blog/claude-projects-vs-chatgpt-projects-client-files), [limites des projets pour une équipe](https://hjarni.com/blog/claude-and-chatgpt-projects-dont-scale-to-a-team), [Projets et Gems](https://dev.to/pickuma/chatgpt-projects-vs-claude-projects-vs-gemini-gems-which-holds-context-best-4gm0), [Mistral](https://mistral.ai/fr/products/le-chat), [NotebookLM](https://support.google.com/notebooklm/answer/16269187?hl=en), [prix de Notion AI](https://fast.io/resources/notion-ai-review-2026/). Les offres changent vite : vérifier avant de choisir.
 
-La version la plus simple est un dossier de fichiers texte (Markdown) : aucun outil à installer, lisible par n'importe quelle IA. Pulpe y ajoute une petite interface web locale, construite avec Claude en une séance (un seul fichier Python, sans dépendance).
+### Le construire avec l'IA
 
-<Steps>
-  <Step title="Créer le dossier de contexte">
-    Un dossier racine, et dedans un sous-dossier où vit tout ce que l'IA doit lire.
-  </Step>
-  <Step title="Écrire la fiche projet">
-    Le brief, la cible, les contraintes, les phases et leurs dates.
-  </Step>
-  <Step title="Écrire les instructions pour l'IA">
-    Ne rien inventer, marquer « À compléter », poser des questions avant de produire. Ajouter un fichier « À lire en premier ».
-  </Step>
-  <Step title="Fixer un modèle de séance">
-    Titre, description, date, phase, auteur ; puis objectif, ce qu'on a fait, ce qu'on a produit, ce qui a marché ou non, ce qu'on garde pour la méthode, à compléter.
-  </Step>
-  <Step title="Noter chaque usage de l'IA en cinq temps">
-    Le prompt, le résultat brut, l'analyse critique, ce qu'on a transformé, la décision.
-  </Step>
-  <Step title="Ranger les prompts qui marchent">
-    Dans une bibliothèque commune.
-  </Step>
-  <Step title="Ranger les documents par catégorie">
-    Ce qui est couvert par un NDA reste hors du dossier.
-  </Step>
-  <Step title="Prévoir la sortie vers l'IA">
-    Les IA qui lisent les dossiers lisent le dossier de contexte directement. Pour les IA en ligne, un bouton rassemble tout en un seul fichier à joindre, après vérification.
-  </Step>
-  <Step title="Choisir le partage et ses règles">
-    Un dossier synchronisé accessible à toute l'équipe, quel que soit son système, et une règle : une seule personne modifie une même page à la fois.
-  </Step>
-</Steps>
+La version la plus simple est un dossier de fichiers texte : rien à installer, lisible par n'importe quelle IA. Pas besoin d'en dessiner soi-même chaque détail : il suffit de décrire ses besoins à une IA, et de lui demander de poser ses questions avant de produire.
+
+Lui donner :
+
+- les cinq briques ci-dessus, et la règle d'or ;
+- le modèle de séance que l'équipe veut suivre ;
+- les réponses aux cinq questions : confidentialité, partage, système de chaque membre, IA utilisées, budget ;
+- ce que l'équipe veut en plus, par exemple une petite interface pour noter les séances et copier les prompts.
+
+<AccordionGroup>
+  <Accordion title="Les étapes, pour le construire à la main">
+    1. Créer un dossier, et dedans un sous-dossier où vit tout ce que l'IA doit lire.
+    2. Écrire la fiche projet : le brief, la cible, les contraintes, les phases et leurs dates.
+    3. Écrire les consignes pour l'IA : ne rien inventer, marquer « À compléter », poser des questions avant de produire.
+    4. Fixer un modèle de séance : titre, date, phase, auteur ; puis ce qu'on a fait, produit, gardé, et ce qui reste à compléter.
+    5. Noter chaque usage de l'IA en cinq temps.
+    6. Ranger les prompts qui marchent, avec leur usage.
+    7. Ranger les documents par catégorie. Ce qui est couvert par un NDA reste hors du dossier.
+    8. Prévoir la sortie vers l'IA : les IA qui lisent les dossiers lisent le dossier directement ; pour les IA en ligne, un fichier rassemblé, vérifié avant envoi.
+    9. Choisir le partage et ses règles : accessible à toute l'équipe quel que soit son système, et une seule personne modifie une même page à la fois.
+  </Accordion>
+</AccordionGroup>
 
 <Tip>
-**À chaque séance :** on ouvre le contexte à jour avant de travailler avec l'IA, et on consigne la séance avant de partir, pas le lendemain.
+**À chaque séance :** ouvrir le contexte à jour avant de travailler avec l'IA, et noter la séance avant de partir, pas le lendemain.
 </Tip>
 
-## Retour d'expérience : Pulpe, trois mois de test
+## Un exemple
 
-Pulpe a servi à une équipe de quatre personnes pendant les trois phases d'un projet. Son principal atout face au marché : il ne dépend d'aucune IA. Ses limites viennent surtout du partage et de la discipline.
+<div className="exemple">
+
+<p className="exemple-titre">Exemple</p>
+
+Sur un projet de prévention des arnaques visant les seniors, une équipe de quatre designers a utilisé un dossier local pendant trois mois. Il a été construit avec une IA en une séance : des fichiers texte pour les cinq briques, et une petite interface web locale pour noter les séances, retrouver un document, copier un prompt et tirer le contexte à donner à l'IA.
+
+<video className="video" src="/videos/demo-espace-de-travail.mp4" controls muted playsInline></video>
+<p className="legende">Démo filmée dans l'interface réelle. Les noms et les contenus du projet sont floutés.</p>
 
 **Ce qui a marché**
 
-- L'IA ne repart jamais de zéro : chaque membre lui donne le même contexte, à jour.
-- Le relais entre membres.
-- Changer d'IA sans perdre le contexte.
+- L'IA ne repartait plus de zéro : chaque membre lui donnait le même contexte, à jour.
+- Le relais entre membres : l'historique était au même endroit.
+- Changer d'IA sans perdre le contexte, puisque l'espace ne dépendait d'aucune.
 - Le même modèle de séance pour tous.
 - Les traces accumulées, qui ont permis d'expliquer la méthode à la fin.
 
 **Ce qui a coincé**
 
-- **La discipline :** l'espace n'est utile que s'il est rempli à chaque séance, sur le moment. Cela demande une vraie rigueur à toute l'équipe.
-- **Le partage par iCloud :** il fonctionne directement sur Mac. Sur Windows, il faut l'application iCloud, sinon on travaille sur une copie qui n'est plus synchronisée.
-- **Une boucle manuelle :** l'IA lit le contexte mais n'écrit pas dedans.
-- **Un contexte qui grossit :** rassembler tout en un seul fichier devient lourd au fil des semaines.
+- **Le partage :** le dossier était synchronisé par un service qui marchait directement sur Mac. Sur Windows, il fallait installer une application, sinon on travaillait sur une copie qui n'était plus synchronisée.
+- **Une boucle manuelle :** l'IA lisait le contexte, mais n'écrivait pas dedans. Il fallait reporter soi-même ses propositions.
+- **Un contexte qui grossit :** rassembler tout en un seul fichier devenait lourd au fil des semaines.
 
-## À retenir
+</div>
 
-- Tout ce que l'IA doit lire vit au même endroit.
-- On ne donne pas l'espace lui-même à l'IA, mais le contexte à jour qu'on en tire.
-- Un espace indépendant de l'IA survit aux changements d'outil.
-- Choisir un partage qui marche pour tout le monde, quel que soit son ordinateur.
-- Noter la séance avant de partir.
-- La confidentialité se décide avant d'envoyer quoi que ce soit à une IA en ligne.
+## Ce qu'il faut éviter
+
+- **Laisser le contexte dans les conversations.** Ce que l'IA sait reste dans la conversation ; ce que l'équipe a décidé doit être dans l'espace.
+- **Choisir un outil qui enferme le contexte dans une seule IA.** Un espace indépendant de l'IA survit aux changements d'outil.
+- **Choisir un partage qui ne marche pas pour tout le monde.** Le vérifier sur l'ordinateur de chaque membre.
+- **Remplir le journal après coup.** On oublie le prompt exact et ce qu'on a rejeté.
+- **Décider de la confidentialité trop tard.** Elle se décide avant d'envoyer quoi que ce soit à une IA en ligne.

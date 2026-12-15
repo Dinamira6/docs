@@ -3,7 +3,12 @@ title: "Prototypes et artefacts"
 description: "Produire vite avec l'IA, itérer par retours précis, essayer et jeter, et garder la main sur l'identité."
 ---
 
-**Phases :** Explore · **IA**
+<div className="fiche">
+  <span className="fiche-label">Phases</span><span className="fiche-valeurs"><span className="tag">Explore</span></span>
+  <span className="fiche-label">IA</span><span className="fiche-valeurs"><span className="tag tag-ia">utile</span></span>
+  <span className="fiche-label">Thèmes</span><span className="fiche-valeurs"><span className="tag">Prototypage</span><span className="tag">Vérification</span></span>
+  <span className="fiche-label">Lecture</span><span className="fiche-valeurs"><span>3 min</span></span>
+</div>
 
 ## À quoi ça sert
 
@@ -59,13 +64,21 @@ flowchart LR
 
 ## Un exemple
 
+<div className="exemple">
+
+<p className="exemple-titre">Exemple</p>
+
 Sur un projet de prévention des arnaques, une équipe a produit 13 versions de maquettes cliquables, une par série de retours : un personnage mal posé, trop de boutons, « le groupe se perd ».
 
 Quatre pistes ont été maquettées puis abandonnées après essai, par exemple une animation de transition au rendu pas propre, ou une commande vocale que le support ne permettait pas.
 
 Pour la direction artistique, l'IA a généré des variantes. L'équipe a rejeté celles qui étaient trop chargées ou qui trahissaient le concept, et elle est revenue à la première piste. Le design final a été fait à la main dans un outil de design.
 
+Lors d'un retour sur le prototype, deux points ont été relevés : des textes trop petits pour des personnes âgées, et un panneau ajouté par-dessus une page déjà chargée, sans rien effacer derrière, qui ajoutait une couche de plus à lire.
+
 Un premier brief ne précisait pas le support : l'IA a construit une extension pour ordinateur au lieu d'une démo mobile. Le prompt a été réécrit, avec le support et les maquettes à reproduire, et l'IA a dû comparer ses captures aux maquettes.
+
+</div>
 
 ## Ce qu'il faut éviter
 
@@ -73,4 +86,6 @@ Un premier brief ne précisait pas le support : l'IA a construit une extension p
 - **Accepter un premier jet au style générique « IA ».** Imposer une direction artistique et des interdits.
 - **Oublier le support.** Le dire dès le premier prompt.
 - **S'attacher à une piste.** Tester en vrai, et jeter sans regret.
+- **Brider le concept par les limites du prototype.** Un prototype de cette étape montre les bonnes pratiques du produit tel qu'il serait fait pour de vrai, pas seulement ce que la technique permet aujourd'hui.
+- **Concevoir pour tout le monde d'abord.** Une interface pensée d'abord pour la cible (grands textes, une seule couche à l'écran) se décline ensuite facilement pour les autres ; l'inverse est plus difficile.
 - **Juger un prototype seulement à l'écran.** Le tester sur le vrai support révèle la lenteur et la consommation. Voir [La sobriété](/methode/sobriete).

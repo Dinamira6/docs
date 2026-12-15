@@ -1,0 +1,96 @@
+---
+title: "Bien structurer un prompt"
+description: "Dire d'où l'on part, ce qu'on attend et ce qui reste ouvert, pour que l'IA n'ait rien à deviner."
+---
+
+**Phases :** Discover · Explore · **IA**
+
+## À quoi ça sert
+
+Une IA qui manque de repères retombe sur ses réponses par défaut : un style générique, des choix arbitraires glissés dans le résultat. Un prompt structuré lui donne le contexte et le cadre, et lui dit ce qu'elle doit laisser ouvert.
+
+Il n'y a pas de prompt parfait. Ce qui suit est un exemple de structure, pas une recette à appliquer à chaque fois.
+
+## Quand l'utiliser
+
+- Pour lancer une production importante : un prototype, une planche, un document de référence.
+- Quand le résultat devra être repris par d'autres, ou par une autre IA.
+- Pas pour une petite retouche : une demande courte et précise suffit.
+
+## Comment faire
+
+Un prompt en 12 briques : les quatre premières disent à l'IA d'où l'on part, les huit suivantes cadrent ce qu'elle doit produire.
+
+```mermaid
+flowchart LR
+  subgraph C["Contexte"]
+    C1["1 Historique"] --> C2["2 Retour critique"] --> C3["3 Matière brute"] --> C4["4 Consigne de tri"]
+  end
+  subgraph K["Cadre"]
+    K1["5 Objectif"] --> K2["6 Pourquoi"] --> K3["7 Références"] --> K4["8 États"]
+    K4 --> K5["9 Cas d'usage"] --> K6["10 Contraintes"] --> K7["11 Direction artistique"] --> K8["12 Points ouverts"]
+  end
+  C --> K
+  classDef ctx fill:#0F0F0F,stroke:#0F0F0F,color:#FFFFFF
+  classDef cad fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class C1,C2,C3,C4 ctx
+  class K1,K2,K3,K4,K5,K6,K7,K8 cad
+```
+
+| # | Brique | Ce qu'on y met | Rôle pour l'IA |
+| --- | --- | --- | --- |
+| 1 | Historique | Ce qui existe déjà | Savoir d'où l'on part |
+| 2 | Retour critique | Ce qu'on reproche à la version précédente | Savoir ce qu'il faut dépasser |
+| 3 | Matière brute | Transcriptions, notes prises à chaud | Avoir le contexte complet, sans résumé biaisé |
+| 4 | Consigne de tri | « Garde ce qui est pertinent » | Ne pas réintroduire les idées écartées |
+| 5 | Objectif | Ce qu'on attend en sortie | Savoir quoi livrer |
+| 6 | Pourquoi | La justification du choix | Pouvoir défendre la proposition |
+| 7 | Références | Produits ou interactions connus | Partager un vocabulaire commun |
+| 8 | États | Les états et leurs déclencheurs | Obtenir quelque chose de directement prototypable |
+| 9 | Cas d'usage | Une situation concrète | Concrétiser l'abstrait |
+| 10 | Contraintes | Cible, accessibilité, support | Concevoir pour la cible, pas pour soi |
+| 11 | Direction artistique | Les adjectifs voulus, et ce qu'on refuse | Sortir du rendu par défaut des IA |
+| 12 | Points ouverts | Ce qui n'est pas tranché | Obtenir des propositions, pas des choix imposés en silence |
+
+**Un prompt se réécrit.** On l'écrit, on lit le résultat, on garde ce qui marche et on corrige le reste.
+
+```mermaid
+flowchart LR
+  A["Écrire"] --> B["Lire le résultat"]
+  B --> C["Ce qui marche : on garde"]
+  B --> D["Le reste : on corrige"]
+  D --> A
+  classDef noir fill:#0F0F0F,stroke:#0F0F0F,color:#FFFFFF
+  classDef blanc fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef orange fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class A noir
+  class B,C blanc
+  class D orange
+```
+
+## Un exemple
+
+**Lancer un prototype.** Sur un projet de prévention des arnaques, un prompt a lancé le prototype d'un assistant pour navigateur mobile. Il a été écrit le soir même d'un retour d'intervenants qui jugeaient le concept précédent « trop classique et trop sage ».
+
+Six choix ont fait marcher ce prompt :
+
+1. **Dire ce qu'on quitte et pourquoi.** L'IA sait que la réponse attendue n'est pas une meilleure version de l'ancien concept.
+2. **Donner la matière brute, avec une consigne de tri.** La transcription apporte le contexte ; la consigne évite les idées déjà écartées.
+3. **Décrire par états et transitions.** C'est déjà la structure d'un prototype.
+4. **S'appuyer sur des références connues.** Citer une interaction connue remplace des paragraphes de description.
+5. **Écrire les interdits.** Sans contraintes négatives, une IA retombe sur ses rendus par défaut.
+6. **Nommer ce qui n'est pas tranché.** On obtient des propositions argumentées plutôt que des choix arbitraires.
+
+**Une planche d'interface.** Un autre prompt du même projet suit un ordre proche : un rôle (« directeur artistique digital et UX/UI designer senior »), la tâche, une image de référence jointe, la direction artistique, les principes UX, les écrans à montrer, ce qu'il faut éviter absolument, le niveau de qualité attendu, et la demande de plusieurs déclinaisons. Le texte complet est dans les [modèles de prompts](/ressources/modeles-de-prompts).
+
+## Ce qu'il faut éviter
+
+Le prompt de prototype a été écrit à chaud. Ses limites expliquent une partie des itérations qui ont suivi :
+
+- **Pas de persona nommé.** La cible était évoquée, mais pas la personne précise : l'IA a dû la déduire.
+- **Une incohérence.** Un même élément était placé à deux endroits différents selon le passage.
+- **Pas de format de sortie.** Rien ne disait qu'on attendait un prototype interactif, ni combien d'écrans.
+- **Pas de scénario.** Un parcours type aurait cadré le prototype d'un coup.
+- **Trop d'objectifs en un seul prompt.** Concept, identité, pitch et interface demandés ensemble. Les séquencer donne plus de prise à chaque étape.
+- **Ne pas préciser le support.** Sans support indiqué, une IA a construit une extension pour ordinateur au lieu d'une démo mobile. Le dire dès le premier prompt, et dire si les maquettes sont à reproduire ou seulement une inspiration.
+- **Donner ses contraintes au compte-gouttes.** L'IA propose d'abord des solutions trop complexes quand elle n'a pas toutes les contraintes dès le premier message.

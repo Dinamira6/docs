@@ -1,0 +1,62 @@
+---
+title: "Démarrer un projet avec l'IA"
+description: "Ce qu'il faut poser dès la première séance pour que l'IA serve tout le projet."
+---
+
+**Phases :** Discover · **IA**
+
+## À quoi ça sert
+
+Un brief arrive souvent flou. C'est le moment où l'IA peut aider à élargir les pistes, mais aussi celui où se prennent les habitudes qui serviront tout le projet : où ranger le contexte, comment noter ce qu'on fait avec l'IA, quelles règles lui donner.
+
+## Quand l'utiliser
+
+À la première séance, avant les recherches et les entretiens.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  A["Brief : une commande floue"] --> B["Brainstorm de l'équipe"]
+  A --> C["Recherche de pistes avec l'IA"]
+  B --> D["Choix d'une cible, d'un axe"]
+  C --> D
+  A --> E["Espace de travail : projet, instructions, critères"]
+  E --> F["Chaque séance est notée"]
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef neutre fill:#F3F3F1,stroke:#8C8C8C,color:#0F0F0F
+  class B,D equipe
+  class C ia
+  class A,E,F neutre
+```
+
+<Steps>
+  <Step title="Élargir les pistes, à deux">
+    Un brainstorm de l'équipe d'abord, puis une recherche avec l'IA en complément. Le choix reste à l'équipe.
+  </Step>
+  <Step title="Créer l'espace de travail">
+    Un endroit où vit tout ce que l'IA doit savoir : le projet, la cible, les contraintes, les critères d'évaluation. Voir [Créer son espace de travail IA](/methode/espace-de-travail).
+  </Step>
+  <Step title="Écrire les instructions pour l'IA">
+    Rester dans la phase en cours et dans le périmètre du projet, viser les critères sans en faire trop, ne jamais inventer un fait, une citation ou une source, distinguer ce qui vient des notes de l'équipe et ce qui vient de ses connaissances générales.
+  </Step>
+  <Step title="Donner toutes ses contraintes dès le premier message">
+    Stockage, coût, simplicité, confidentialité. L'IA évite ainsi les détours.
+  </Step>
+  <Step title="Noter dès le premier jour">
+    Le prompt, le résultat, ce qu'on garde. Voir les [fiches types](/ressources/fiches-types).
+  </Step>
+</Steps>
+
+## Un exemple
+
+Sur un projet mené avec Orange, le brief portait sur les services du foyer. À la première séance, l'équipe a listé les cibles possibles en brainstorm, puis avec un agent conversationnel IA. Elle a retenu un axe : la prévention des arnaques.
+
+Le même jour, elle a construit avec l'IA son espace de travail, et un prompt pour rédiger chaque séance. Les premières propositions de l'IA pour cet espace étaient trop lourdes : il a fallu les recadrer en fixant les contraintes une à une.
+
+## Ce qu'il faut éviter
+
+- **Ne pas noter les premiers échanges avec l'IA.** Les prompts et les résultats de l'agent utilisé pour chercher les cibles n'ont pas été notés : cette partie du journal est restée vide.
+- **Donner ses contraintes au compte-gouttes.** L'IA propose d'abord des solutions trop complexes.
+- **Laisser l'IA sortir de la phase.** Si une demande relève d'une phase suivante, l'IA doit le signaler et proposer ce qui sert la phase en cours : les instructions doivent le dire.

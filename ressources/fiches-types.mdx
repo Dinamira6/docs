@@ -1,0 +1,122 @@
+---
+title: "Fiches types : journal en 5 temps, modèle de séance"
+description: "Trois gabarits à copier pour documenter chaque séance et chaque usage de l'IA."
+---
+
+**Phases :** Discover · Explore · Launch · Scale
+
+## À quoi ça sert
+
+Une méthode ne s'explique à la fin que si elle a été notée en cours de route. Ces gabarits donnent à toute l'équipe le même format, pour que chacun note de la même façon et que l'IA puisse tout relire.
+
+## Quand l'utiliser
+
+- **Le modèle de séance :** à chaque séance de travail, avant de partir.
+- **Le journal en 5 temps :** à chaque usage de l'IA qui produit quelque chose d'important.
+- **La fiche IA détaillée :** pour relever après coup les usages de l'IA d'une phase entière.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  S["Séance"] --> J1["Usage de l'IA 1"]
+  S --> J2["Usage de l'IA 2"]
+  S --> N["Moments sans IA"]
+  J1 --> T["Prompt · Résultat brut · Analyse critique · Transformation · Décision"]
+  J2 --> T
+  S --> M["Ce qu'on garde pour la méthode"]
+  classDef seance fill:#0F0F0F,stroke:#0F0F0F,color:#FFFFFF
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef blanc fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  class S seance
+  class J1,J2,T ia
+  class N,M blanc
+```
+
+### 1. Le journal en 5 temps
+
+À copier pour chaque usage de l'IA.
+
+```markdown
+### [Outil] : [objectif en quelques mots]
+- **Prompt** : (mot pour mot)
+- **Résultat brut** : ce que l'IA a rendu, résumé
+- **Analyse critique** : ce qui était juste, faux ou inutilisable
+- **Ce qu'on a transformé** : ce que l'équipe a corrigé, ajouté ou rejeté
+- **Décision** : ce qu'on a gardé, et pourquoi
+```
+
+### 2. Le modèle de séance
+
+Une page par séance, toujours dans le même ordre.
+
+```markdown
+---
+titre: (court et concret)
+description: (une phrase qui résume la séance)
+date: AAAA-MM-JJ
+phases: [phase]
+auteur: (la personne qui anime la séance)
+---
+
+## Objectif de la séance
+Ce qu'on voulait obtenir, en une ou deux phrases.
+
+## Ce qu'on a fait
+Le déroulé, dans l'ordre.
+
+## Ce qu'on a produit
+Les livrables, idées, visuels ou documents sortis de la séance.
+
+## Journal IA
+Un bloc en 5 temps par usage de l'IA.
+
+## Décisions et pourquoi
+Chaque décision, avec sa raison.
+
+## Ce qui a marché, ce qui n'a pas marché
+Sur la méthode et les outils, pas seulement sur le résultat.
+
+## Ce qu'on garde pour la méthode
+Formulé pour qu'une autre équipe puisse l'appliquer.
+
+## Prochaines étapes
+Qui fait quoi, et pour quand.
+
+## À compléter
+Les informations qui manquaient.
+```
+
+### 3. La fiche IA détaillée
+
+Pour relever un usage de l'IA après coup, à partir d'une conversation.
+
+```markdown
+**Étape** : | **Outil** :
+**Pourquoi l'IA ici** :
+**Contexte donné** : ce que l'IA avait sous les yeux
+**Premier prompt** : (mot pour mot)
+**Résultat brut** :
+**Critique** : ce que l'équipe a reproché, mot pour mot
+**Transformation** : ce qui a changé, et le nombre de versions
+**Dernier prompt** :
+**Décision** : on garde, on ajuste ou on abandonne
+**À retenir** :
+**Captures à joindre** :
+```
+
+Pour remplir le modèle de séance à partir de notes brutes, voir le prompt de compte rendu dans les [modèles de prompts](/ressources/modeles-de-prompts).
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a noté chaque séance dans ce format pendant trois mois. À la fin, ces traces ont permis de reconstituer sa méthode phase par phase, et d'en tirer cette documentation.
+
+Elles ont aussi montré leurs propres trous : des séances notées après coup, des prompts et des résultats restés « À compléter » faute d'avoir été copiés sur le moment.
+
+## Ce qu'il faut éviter
+
+- **Noter le lendemain.** On oublie le prompt exact et ce qu'on a rejeté.
+- **Reformuler les prompts.** Les recopier mot pour mot.
+- **Confondre ce qu'a fait l'IA et ce qu'a fait l'équipe.** Les séparer toujours.
+- **Remplir les trous de mémoire.** Ce qui manque reste « À compléter ».
+- **Oublier les moments sans IA.** Ils font partie de la méthode.

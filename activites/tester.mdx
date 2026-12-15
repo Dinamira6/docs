@@ -1,0 +1,67 @@
+---
+title: "Tester"
+description: "Ce que l'IA peut préparer, et ce qu'elle ne remplace pas : le test avec de vraies personnes."
+---
+
+**Phases :** Explore · **À compléter**
+
+## À quoi ça sert
+
+Tester, c'est confronter ce qu'on a conçu à la réalité : au vrai support, à des grilles d'évaluation, et surtout aux personnes visées. L'IA peut préparer une évaluation ou simuler une critique. Elle ne remplace pas un test avec de vraies personnes.
+
+## Quand l'utiliser
+
+- Dès qu'un prototype tourne sur le support réel.
+- Avant de présenter un concept à des experts de l'ergonomie.
+- Avant de figer une version.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  A["Prototype"] --> B["Test sur le vrai support"]
+  A --> C["Évaluation avec une grille d'ergonomie, préparée avec l'IA"]
+  A --> D["Critique jouée par l'IA : des pistes, pas un test"]
+  A --> E["Test avec de vraies personnes : À compléter"]
+  B --> F["Corrections"]
+  C --> F
+  D --> F
+  E --> F
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef gris fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
+  class B equipe
+  class C,D ia
+  class E gris
+```
+
+<Tabs>
+  <Tab title="Sur le vrai support">
+    Installer le prototype sur l'appareil où il sera montré. Ce test révèle ce que l'écran d'ordinateur cache : la lenteur, la consommation, les pannes du service d'IA.
+  </Tab>
+  <Tab title="Avec une grille d'ergonomie">
+    L'IA peut passer un concept aux critères d'une grille connue, relever les tensions et dire ce que la grille ne mesure pas. Le résultat prépare l'échange avec un expert ; il ne le remplace pas.
+  </Tab>
+  <Tab title="Critique jouée par l'IA">
+    Demander à l'IA de critiquer le concept « dans la peau de la cible » donne des pistes de correction. Ce n'est pas un test utilisateur, et il faut le dire comme tel.
+  </Tab>
+  <Tab title="Avec de vraies personnes">
+    À compléter.
+  </Tab>
+</Tabs>
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a installé son prototype sur un vrai téléphone. La vérification des liens par l'IA s'est révélée lente et gourmande, ce qui a conduit à revoir la place de l'IA. Voir [La sobriété](/methode/sobriete).
+
+Pour préparer un échange avec un intervenant en ergonomie, l'IA a passé le concept aux 8 critères de la grille de Bastien et Scapin, relevé 4 tensions et ce que la grille ne mesurait pas.
+
+Plus tôt, l'équipe avait demandé à l'IA de critiquer le concept du point de vue de la persona. L'IA a formulé 8 reproches, chacun avec une correction. Ces reproches ont amélioré le prototype, mais ils restent ceux d'une IA, pas d'une personne de la cible.
+
+Tests avec de vraies personnes : À compléter.
+
+## Ce qu'il faut éviter
+
+- **Présenter une critique jouée par l'IA comme un test utilisateur.**
+- **Tester seulement à l'écran de l'ordinateur.**
+- **Laisser l'IA conclure à la place de l'expert.** Elle prépare les questions ; l'échange se fait avec une personne.

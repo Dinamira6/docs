@@ -1,0 +1,86 @@
+---
+title: "Concevoir avec l'IA"
+description: "Un support de travail pour les équipes de conception : où l'IA aide, où elle s'arrête, et comment s'en servir."
+---
+
+Cette documentation s'adresse aux équipes de conception qui veulent intégrer l'IA à leurs projets, et l'expliquer aux autres métiers.
+
+Elle ne décrit pas une méthode IA à part. Elle décrit une façon de concevoir où l'IA est un outil parmi d'autres : elle propose, le designer décide. Elle dit aussi **où l'IA s'arrête**.
+
+Les exemples viennent d'un projet mené avec Orange, de septembre à décembre 2026, sur la prévention des arnaques qui visent les seniors.
+
+## Un projet type, phase par phase
+
+La frise suit les quatre temps du framework d'Orange. Chaque étape indique si l'IA y est utile ou non.
+
+```mermaid
+flowchart LR
+  subgraph D["Discover"]
+    D1["Démarrer"] --> D2["Recherche et veille"] --> D3["Entretiens et synthèse"]
+  end
+  subgraph E["Explore"]
+    E1["Idéation"] --> E2["Développer un concept"] --> E3["Cadrer un prototype"] --> E4["Prototyper"] --> E5["Tester"] --> E6["Présenter"]
+  end
+  subgraph L["Launch"]
+    L1["À compléter"]
+  end
+  subgraph S["Scale"]
+    S1["À compléter"]
+  end
+  D --> E --> L --> S
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef sansia fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef vide fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
+  class D1,D2,D3,E2,E3,E4,E6 ia
+  class E1 sansia
+  class E5,L1,S1 vide
+```
+
+<Note>
+En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter.
+</Note>
+
+Cliquez sur une phase pour voir ses étapes et les articles liés.
+
+<AccordionGroup>
+  <Accordion title="Discover">
+    - **Démarrer** · IA utile · [Démarrer un projet avec l'IA](/bases/demarrer)
+    - **Recherche et veille** · IA utile · [Recherche et veille](/activites/recherche-et-veille)
+    - **Entretiens et synthèse** · IA utile pour transcrire et croiser, pas pour mener l'entretien · [Entretiens et synthèse](/activites/entretiens-et-synthese)
+  </Accordion>
+  <Accordion title="Explore">
+    - **Idéation** · sans IA · [Idéation](/activites/ideation)
+    - **Développer un concept** · IA utile, si elle questionne au lieu d'interpréter · [Développer un concept](/activites/developper-un-concept)
+    - **Cadrer un prototype** · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
+    - **Prototyper** · IA utile · [Prototypes et artefacts](/activites/prototypes-et-artefacts)
+    - **Tester** · À compléter · [Tester](/activites/tester)
+    - **Présenter** · IA utile · [Présenter](/activites/presenter)
+  </Accordion>
+  <Accordion title="Launch">
+    À compléter.
+  </Accordion>
+  <Accordion title="Scale">
+    À compléter.
+  </Accordion>
+</AccordionGroup>
+
+## Comment lire cette documentation
+
+Les articles sont rangés en quatre catégories. Chacun porte des étiquettes : les phases où il sert, et « IA » ou « sans IA ».
+
+<CardGroup cols={2}>
+  <Card title="1. Les bases" href="/bases/demarrer">
+    Démarrer, choisir son IA, structurer un prompt.
+  </Card>
+  <Card title="2. Travailler avec l'IA" href="/methode/espace-de-travail">
+    L'espace de travail, le contexte, la critique, la sobriété, le travail en équipe.
+  </Card>
+  <Card title="3. Par activité" href="/activites/recherche-et-veille">
+    De la recherche à la présentation, ce que l'IA apporte à chaque étape.
+  </Card>
+  <Card title="4. Ressources" href="/ressources/modeles-de-prompts">
+    Modèles de prompts, fiches types, glossaire, retours d'expérience.
+  </Card>
+</CardGroup>
+
+Chaque article suit le même plan : à quoi ça sert, quand l'utiliser, comment faire, un exemple, ce qu'il faut éviter.

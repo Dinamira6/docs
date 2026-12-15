@@ -1,0 +1,74 @@
+---
+title: "Critiquer et vérifier ce que l'IA produit"
+description: "L'IA propose, l'équipe vérifie. Les erreurs à attendre et les réflexes pour les repérer."
+---
+
+**Phases :** Discover · Explore · **IA**
+
+## À quoi ça sert
+
+Un résultat d'IA a toujours l'air sûr de lui. Il peut pourtant contenir un chiffre inventé, une décision prise sans qu'on la demande, ou simplement l'avis que l'équipe voulait entendre.
+
+Critiquer et vérifier, c'est traiter chaque résultat comme une proposition, pas comme une réponse.
+
+## Quand l'utiliser
+
+À chaque résultat qui compte : une synthèse, un état de l'art, une recommandation, un prototype. Plus le résultat engage le projet, plus la vérification compte.
+
+## Comment faire
+
+```mermaid
+flowchart TD
+  R["Résultat de l'IA"] --> Q1{"Un chiffre ou une source ?"}
+  Q1 -- Oui --> A1["Ouvrir la source"]
+  R --> Q2{"Elle approuve l'équipe ?"}
+  Q2 -- Oui --> A2["Lui demander de contredire"]
+  R --> Q3{"Une recommandation ?"}
+  Q3 -- Oui --> A3["Reposer la question, comparer, un humain tranche"]
+  R --> Q4{"Une production visuelle ?"}
+  Q4 -- Oui --> A4["Lui faire comparer ses captures aux maquettes et lister les écarts"]
+  A1 --> D["L'équipe décide et note ce qu'elle garde"]
+  A2 --> D
+  A3 --> D
+  A4 --> D
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  class R ia
+  class D equipe
+```
+
+<AccordionGroup>
+  <Accordion title="Elle invente des chiffres">
+    Dans un état de l'art, l'IA peut donner des chiffres qui n'existent pas. Réflexe : quand l'IA donne un chiffre, on ouvre toujours la source.
+  </Accordion>
+  <Accordion title="Elle a tendance à valider">
+    L'IA va souvent dans le sens de ce qu'on lui dit. Réflexe : lui demander explicitement de contredire, de trouver les failles.
+  </Accordion>
+  <Accordion title="Ses recommandations changent">
+    La même question, posée autrement, peut donner une autre recommandation. Réflexe : comparer les réponses, et faire trancher par un humain qui connaît le terrain.
+  </Accordion>
+  <Accordion title="Elle prend des décisions sans le dire">
+    En produisant, l'IA fait des choix que personne n'a demandés. Réflexe : lui demander de lister ce qu'elle a décidé seule, et ce qu'elle a changé par rapport aux maquettes.
+  </Accordion>
+  <Accordion title="Lui faire vérifier son propre travail">
+    Réflexe : exiger dans le prompt qu'elle compare elle-même ses captures aux maquettes avant de considérer le travail fini.
+  </Accordion>
+  <Accordion title="Elle approxime ce qu'elle entend mal">
+    Une transcription automatique est fiable sur un son clair, approximative dans le bruit. Réflexe : marquer les passages incertains, et réécouter avant toute citation exacte.
+  </Accordion>
+</AccordionGroup>
+
+## Un exemple
+
+**Un biais révélé par l'IA.** Sur un projet de prévention des arnaques, une équipe a demandé à l'IA de croiser trois entretiens d'experts. L'IA a relevé un problème que l'équipe n'avait pas vu : ses questions orientaient les experts vers la technique et vers une solution déjà ficelée. L'équipe a réécrit son guide d'entretien avant de rencontrer les seniors. La critique marche dans les deux sens.
+
+**Des recommandations qui changent.** Pour choisir le support d'un prototype, l'IA a donné trois recommandations successives : une fenêtre au format téléphone, puis l'ordinateur assumé, puis un test sur iPhone. C'est un intervenant de l'atelier numérique qui a tranché.
+
+**Une IA qui se vérifie.** Pour une démo mobile, l'équipe a demandé à l'IA de comparer ses captures aux maquettes. Elle a corrigé seule plusieurs défauts, puis a signalé les quatre points où elle s'écartait volontairement des maquettes.
+
+## Ce qu'il faut éviter
+
+- **Prendre un résultat bien présenté pour un résultat juste.**
+- **Confondre une critique jouée par l'IA avec un test.** Demander à l'IA de critiquer un concept « dans la peau de la cible » donne des pistes, mais ce n'est pas un test utilisateur.
+- **Accepter le premier jet visuel.** Sans direction artistique imposée, l'IA produit un style générique.
+- **Laisser passer une proposition sans en mesurer le coût.** Lui demander ce qu'elle implique en installation, en coût et en maintenance.

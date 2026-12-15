@@ -1,0 +1,143 @@
+---
+title: "Modèles de prompts"
+description: "Des prompts qui ont servi sur un projet réel, à reprendre et à adapter."
+---
+
+**Phases :** Discover · Explore · **IA**
+
+Ces prompts viennent d'un projet de prévention des arnaques mené avec Orange. Ils sont donnés tels quels : il faut remplacer le contexte par celui de son propre projet. Pour comprendre comment ils sont construits, voir [Bien structurer un prompt](/bases/structurer-un-prompt).
+
+```mermaid
+flowchart LR
+  A["Questionner avant d'écrire"] --> B["Rédiger un compte rendu de séance"]
+  B --> C["Produire une planche d'interface"]
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class A,B,C ia
+```
+
+<AccordionGroup>
+  <Accordion title="Questionner avant d'écrire">
+    Extrait adapté d'un prompt commun à toute l'équipe, pour développer un concept ou cadrer un projet sans que l'IA interprète. Voir [Faire poser les questions par l'IA](/methode/faire-poser-les-questions).
+
+    ```text
+    N'écris pas le document tout de suite. Ne complète rien par toi-même :
+    si une information manque, tu me la demandes.
+    Pose-moi tes questions par séries de 3 à 4, avec des options concrètes.
+    Je peux toujours répondre librement.
+    Challenge-moi : si une partie est floue ou contradictoire, dis-le
+    et demande-moi comment je tranche. C'est moi qui décide.
+    Avant de rédiger, reformule en 5 lignes et demande-moi de valider.
+    Si une information manque encore, écris [À compléter] au lieu d'inventer.
+    ```
+  </Accordion>
+  <Accordion title="Rédiger un compte rendu de séance">
+    Version abrégée du prompt de l'espace de travail, pour transformer des notes brutes en page de séance. Voir les [fiches types](/ressources/fiches-types).
+
+    ```text
+    Tu rédiges la page d'une séance pour notre carnet de méthodo. Ce carnet documente
+    comment notre équipe de designers travaille avec l'IA sur un projet avec Orange :
+    ce qu'on a fait, produit, comment, avec quels outils, et ce qu'on en retient.
+    Si tu as accès au dossier CONTEXTE, lis d'abord instructions.md, projet.md et phases.md.
+
+    Voici la matière brute de la séance :
+    [COLLER ICI : notes, explications, prompts utilisés, réponses de l'IA, liens]
+    [JOINDRE : photos, captures, visuels produits]
+
+    Règles :
+    - N'invente rien. Si une information manque, écris "À compléter" plutôt que de la deviner.
+    - Recopie les prompts mot pour mot, ne les reformule pas.
+    - Distingue toujours ce qu'a fait l'IA et ce qu'a fait l'équipe.
+    - Pour chaque visuel joint, place [IMAGE : description courte] à l'endroit où il doit aller.
+    - Écris simplement, en phrases courtes. Pas de superlatifs.
+
+    Rends d'abord ces 4 champs, séparément, pour que je les recopie dans l'outil :
+    Titre, Date, Phase(s), Description.
+
+    Puis le contenu de la page, en markdown, avec ces parties :
+    Objectif de la séance, Ce qu'on a fait, Ce qu'on a produit, Journal IA
+    (pour chaque outil : Prompt, Résultat brut, Analyse critique,
+    Ce qu'on a transformé, Décision), Décisions et pourquoi,
+    Ce qui a marché, ce qui n'a pas marché, Ce qu'on garde pour la méthode,
+    Prochaines étapes, À compléter.
+    ```
+  </Accordion>
+  <Accordion title="Produire une planche d'interface">
+    Pour une planche UX/UI haute fidélité, à partir d'une image de référence jointe.
+
+    ```text
+    Tu es un directeur artistique digital et UX/UI designer senior spécialisé dans
+    les interfaces mobiles premium et les design systems.
+    Conçois une planche de présentation UX/UI haute fidélité pour Molo, notre assistant IA
+    de protection et d'accompagnement numérique intégré au navigateur.
+    Appuie-toi sur le visuel de référence que je t'ai joint pour conserver l'identité
+    graphique, la mascotte MOLO et la cohérence du concept.
+
+    DIRECTION ARTISTIQUE
+    - Esthétique Apple, inspirée d'iOS et de visionOS.
+    - Liquid Glass et glassmorphism.
+    - Univers lumineux, premium, minimaliste et contemporain.
+    - Palette blanc nacré, crème, orange lumineux et noir.
+    - Dégradés légers, transparences, effets de réfraction et flous d'arrière-plan.
+    - Surfaces translucides, reliefs légers et ombres diffuses.
+    - Typographie inspirée de SF Pro, avec une hiérarchie typographique efficace.
+    - Iconographie minimaliste, cohérente et facilement identifiable.
+    - Mascotte Molo en 3D, expressive, avec finition légèrement brillante.
+    - Mockups iPhone réalistes, présentés de face.
+
+    UX/UI
+    L'interface doit être pensée comme un véritable produit numérique et non comme
+    une simple illustration esthétique.
+    - Une intention principale par écran.
+    - Une hiérarchie claire entre le titre, l'information essentielle,
+      les informations secondaires et les actions.
+    - Une seule action principale visuellement dominante.
+    - Révélation progressive des informations (progressive disclosure).
+    - Espacements et grille de composition.
+    - Contrastes élevés et textes facilement lisibles.
+    - Zones tactiles confortables et accessibles (prendre en considération le pouce
+      allant d'un point à un autre).
+    - Cohérence des composants entre tous les écrans.
+    - Réduction au maximum de la charge cognitive.
+    - Navigation intuitive et non infantilisante.
+
+    Le public cible est senior, mais l'interface doit garder les standards esthétiques
+    des meilleurs produits numériques contemporains. L'accessibilité doit être un levier
+    de design, et non une contrainte esthétique.
+
+    ÉCRANS
+    Présente quatre interfaces mobiles côte à côte, illustrant les quatre niveaux
+    d'interaction de Molo.
+    1. Repos : Molo reste discrètement accessible dans un coin du navigateur,
+       sans perturber la navigation.
+    2. Léger : un panneau translucide apparaît à mi-hauteur, laissant partiellement
+       visibles les infos de la page consultée. Molo apporte des infos contextuelles
+       et explique les éventuels éléments suspects de la page.
+    3. Étendu : l'interface se déploie entièrement. Molo accompagne l'utilisateur dans
+       sa démarche, étape par étape, en conservant l'esprit d'un guichet numérique.
+    4. Pause : Molo interrompt temporairement l'ouverture d'un lien suspect. Il explique
+       clairement le risque, recommande une action protectrice et laisse l'utilisateur
+       maître de sa décision.
+
+    Conserve toutes les fonctionnalités du concept initial (joint). Ne supprime pas
+    d'informations importantes pour obtenir une interface plus épurée : organise-les
+    sur différents niveaux de lecture.
+
+    PLANCHE ENTIÈRE
+    - Textes français, naturels, précis et sans fautes.
+
+    À ÉVITER ABSOLUMENT
+    Les dashboards génériques, la surcharge de cartes, les effets lumineux excessifs,
+    les dégradés criards, les interfaces futuristes de science-fiction, les pictogrammes
+    décoratifs inutiles, les textes trop petits, les boutons inutiles et les compositions
+    artificiellement complexes.
+    Le résultat doit sembler avoir été conçu sur Figma par une équipe de product designers,
+    avec un design system, une logique ergonomique et une vraie direction artistique.
+    Propose plusieurs déclinaisons en explorant différentes compositions, sans modifier
+    l'identité de Molo ni son fonctionnement.
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+D'autres prompts du projet sont à ajouter : À compléter.
+</Note>

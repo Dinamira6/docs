@@ -1,0 +1,67 @@
+---
+title: "Cadrer un prototype : réel ou simulé"
+description: "Avant de produire, décider ce qui doit vraiment marcher et ce qu'on peut simuler."
+---
+
+**Phases :** Explore · **IA**
+
+## À quoi ça sert
+
+Avec l'IA, on peut produire très vite. Le risque est de produire trop, ou à côté. Cadrer le prototype, c'est décider avant de commencer : ce qu'il doit démontrer, sur quel support, et quelles fonctions doivent vraiment marcher.
+
+## Quand l'utiliser
+
+- Au début de la phase de prototypage, avant toute production.
+- Quand les retours des intervenants sont nombreux et qu'il faut en tirer un plan.
+- Avant de passer la main à l'IA qui code.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  A["Retours transcrits"] --> B["L'IA en tire réponses et plan d'action"]
+  B --> C["Débat de l'équipe, sans IA"]
+  C --> D["Cadre : l'IA questionne, l'équipe tranche"]
+  D --> E["Cahier des charges"]
+  E --> F["Réel : doit marcher en démo"]
+  E --> G["Simulé : secondaire"]
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef neutre fill:#F3F3F1,stroke:#8C8C8C,color:#0F0F0F
+  class A,C equipe
+  class B,D,E ia
+  class F,G neutre
+```
+
+<Steps>
+  <Step title="Transcrire les retours">
+    Donner à l'IA les transcriptions des échanges avec les intervenants. Elle en tire les réponses aux questions et un plan d'action.
+  </Step>
+  <Step title="Débattre entre soi">
+    L'équipe discute du cadre avant de le faire formaliser.
+  </Step>
+  <Step title="Cadrer par questions">
+    L'IA pose les questions, l'équipe tranche. Voir [Faire poser les questions par l'IA](/methode/faire-poser-les-questions).
+  </Step>
+  <Step title="Marquer chaque fonction « réel » ou « simulé »">
+    Ce qui doit être testable marche vraiment. Ce qui est secondaire peut être simulé.
+  </Step>
+  <Step title="Fixer le support">
+    Ordinateur ou téléphone, application ou extension. Le dire ensuite dès le premier prompt de production.
+  </Step>
+</Steps>
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a transcrit les échanges avec ses intervenants et les a donnés à l'IA, qui en a tiré un plan d'action. Après un débat entre eux, les membres de l'équipe ont fait valider leur cadre par l'IA, en répondant à ses séries de questions.
+
+Le cahier des charges qui en est sorti listait 17 fonctions, chacune marquée réelle ou simulée et classée par priorité, avec un parcours de démonstration en 7 étapes. Par exemple, l'envoi d'un message à un proche ou la recherche dans une boîte mail pouvaient être simulés, parce qu'ils étaient secondaires dans la démonstration.
+
+Pour le support, les recommandations de l'IA ont changé d'une réponse à l'autre. C'est un intervenant de l'atelier numérique de l'école qui a tranché.
+
+## Ce qu'il faut éviter
+
+- **Produire avant d'avoir cadré.** L'IA lance la production trop vite si on ne lui demande pas de discuter d'abord.
+- **Vouloir tout faire marcher.** Le temps passe dans les fonctions secondaires au lieu de celles qu'on démontre.
+- **Laisser l'IA choisir le support.** Ses recommandations varient ; quelqu'un qui connaît les contraintes techniques doit trancher.
+- **Oublier de mettre à jour le cahier des charges.** Une décision prise ensuite doit y être reportée, sinon le document ne dit plus la vérité.

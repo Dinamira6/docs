@@ -1,0 +1,69 @@
+---
+title: "La sobriété"
+description: "Utiliser l'IA seulement quand elle sert : dans le travail de l'équipe, et dans le produit conçu."
+---
+
+**Phases :** Explore · Launch · **IA**
+
+## À quoi ça sert
+
+Chaque appel à une IA consomme de l'énergie, du temps et souvent de l'argent. Une IA lancée à tout propos ralentit aussi le produit et peut tomber en panne au mauvais moment.
+
+La sobriété se joue à deux niveaux : dans la façon dont l'équipe travaille avec l'IA, et dans la place que l'IA prend dans le produit.
+
+## Quand l'utiliser
+
+- Dès le cadrage, pour décider où l'IA est vraiment nécessaire.
+- Quand on demande une retouche à l'IA : rester sur ce qui change.
+- Quand un prototype est lent ou gourmand.
+
+## Comment faire
+
+```mermaid
+flowchart TD
+  P["Une page, une demande"] --> Q{"Un signal le justifie ?"}
+  Q -- Non --> R["Pas d'appel à l'IA"]
+  Q -- Oui --> C{"Déjà analysé récemment ?"}
+  C -- Oui --> M["Résultat gardé en cache"]
+  C -- Non --> IA["Appel à l'IA"]
+  IA --> G["L'IA choisit parmi des gabarits validés"]
+  G --> T["Textes sensibles fixes, écrits à l'avance"]
+  classDef sans fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class R,M,T sans
+  class IA,G ia
+```
+
+**Dans le travail de l'équipe**
+
+- Demander des modifications ciblées : « change rien à part visuellement le fond et le doigt ».
+- Une fonction par session, plutôt qu'une longue conversation qui reprend tout.
+- Choisir l'outil selon ses limites d'utilisation, et pas seulement selon sa qualité.
+
+**Dans le produit**
+
+- **Déclencher l'IA seulement sur un signal.** Par exemple, seulement si la page montre une carte, un code, un montant ou de l'urgence.
+- **Garder les résultats en cache.** Une page déjà analysée ne l'est pas une deuxième fois.
+- **Ne pas laisser l'IA dessiner l'interface.** Elle choisit parmi des gabarits validés et renvoie des codes.
+- **Fixer les textes sensibles.** Les messages les plus importants sont écrits à l'avance, pas générés.
+- **Prévoir un modèle de secours** si le service d'IA est surchargé.
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a testé son prototype sur un vrai téléphone. La vérification des liens par l'IA était lente, consommait beaucoup, et le serveur de l'IA était parfois surchargé.
+
+L'équipe a revu la place de l'IA :
+
+- l'IA ne se déclenche que si la page montre une carte, un code, un montant ou de l'urgence ;
+- les résultats sont gardés en cache 6 heures ;
+- un modèle de secours prend le relais ;
+- l'IA ne dessine jamais d'interface : elle choisit parmi des gabarits validés ;
+- les textes sensibles sont fixes.
+
+C'est devenu sa réponse sur l'impact environnemental : une IA utilisée seulement quand elle sert.
+
+## Ce qu'il faut éviter
+
+- **Découvrir la consommation trop tard.** Tester sur le vrai support a révélé la lenteur et la consommation.
+- **Mettre de l'IA partout par défaut.** Partir de ce qui doit vraiment être intelligent, et fixer le reste.
+- **Redemander tout un travail pour une retouche.** Une demande ciblée consomme moins.

@@ -1,0 +1,74 @@
+---
+title: "Passer le contexte d'une IA à l'autre"
+description: "Changer d'IA, de conversation ou d'outil sans repartir de zéro."
+---
+
+**Phases :** Explore · **IA**
+
+## À quoi ça sert
+
+Une IA ne sait que ce qu'on lui a donné dans la conversation en cours. Quand on change d'IA, ou qu'on ouvre une nouvelle conversation, tout ce qu'elle avait compris disparaît : les décisions, les interfaces, les règles du projet.
+
+Passer le contexte, c'est préparer ce qu'une IA doit savoir pour reprendre le travail là où une autre l'a laissé.
+
+## Quand l'utiliser
+
+- Avant de passer d'une IA à une autre, par exemple d'une IA qui conçoit à une IA qui code.
+- Quand une conversation devient trop longue et qu'il faut en ouvrir une nouvelle.
+- Quand une autre personne de l'équipe reprend le sujet.
+- Quand les limites d'utilisation d'un outil obligent à en changer.
+
+## Comment faire
+
+Deux formes, de la plus légère à la plus complète.
+
+```mermaid
+flowchart LR
+  A["IA de départ : elle connaît le projet"] --> P["Prompt de passation : un seul texte, préparé par l'IA de départ"]
+  A --> D["Dossier de contexte : des fichiers tenus à jour"]
+  P --> B["Nouvelle IA"]
+  D --> B
+  B -- "décisions nouvelles" --> D
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef support fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  class A,B ia
+  class P,D support
+```
+
+<Tabs>
+  <Tab title="Prompt de passation">
+    Un seul texte, rédigé par l'IA qui connaît le projet, à coller dans la nouvelle.
+
+    1. Donner à l'IA de départ tout ce qu'elle doit transmettre : le scénario, les visuels, les retours reçus.
+    2. Lui demander d'en faire un prompt structuré pour une autre IA.
+    3. Relire le prompt, le valider, puis le donner à la nouvelle IA avec les visuels.
+
+    Rapide, mais figé : il décrit le projet à un instant donné.
+  </Tab>
+  <Tab title="Dossier de contexte">
+    Un dossier de fichiers tenu à jour, que n'importe quelle IA peut lire.
+
+    1. Un fichier « À lire en premier » qui explique à l'IA comment travailler.
+    2. Un fichier par sujet : le cadre, le cahier des charges, le design system, les écrans, les textes, les décisions, un journal IA.
+    3. Les captures, les vidéos et le code des prototypes.
+    4. Des règles écrites, par exemple : ne pas inventer de texte d'interface, une fonction à la fois.
+    5. Le mettre à jour à chaque décision, et le redonner à chaque changement d'IA.
+
+    Plus long à préparer, mais il évolue avec le projet. Voir aussi [Créer son espace de travail IA](/methode/espace-de-travail).
+  </Tab>
+</Tabs>
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a utilisé les deux formes en phase de prototypage.
+
+**Un dossier de contexte.** Le point de départ : « si je change d'IA tout ça elle ne le saura pas ». L'IA qui avait conçu les prototypes a rassemblé le cadre, le cahier des charges, le design system tiré des prototypes, les décisions, un journal IA, les captures et les vidéos. L'IA a proposé de le mettre sur GitHub ; l'équipe a préféré un simple dossier compressé, mis à jour au fil du projet. Il a ensuite servi de base à un projet dans un assistant IA.
+
+**Un prompt de passation.** Une IA de conversation a rassemblé le scénario, les visuels et les retours des intervenants dans un prompt de 19 sections, destiné à une IA qui code.
+
+## Ce qu'il faut éviter
+
+- **Croire que l'IA s'en souviendra.** Ce qu'elle sait reste dans la conversation, et la plupart des outils gardent le contexte dans un seul assistant.
+- **Laisser deux versions diverger.** Une IA qui travaille dans un projet modifie sa copie du dossier, pas l'original. Il faut reporter soi-même les changements dans le dossier de référence.
+- **Choisir un format trop lourd.** Un outil qui oblige à synchroniser à chaque modification finit par ne plus être tenu à jour.
+- **Tout demander à l'IA.** Certaines actions restent manuelles : l'IA n'a pas pu créer elle-même le projet dans l'assistant, ni récupérer les icônes d'un fichier de design.

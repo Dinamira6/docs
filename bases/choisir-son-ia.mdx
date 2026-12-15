@@ -1,0 +1,70 @@
+---
+title: "Choisir son IA et ses outils"
+description: "Aucune IA ne fait tout. Choisir selon la tâche, les limites d'utilisation et la confidentialité."
+---
+
+**Phases :** Discover · Explore · **IA**
+
+## À quoi ça sert
+
+Les IA ne donnent pas les mêmes résultats selon la tâche. Elles n'ont pas non plus les mêmes limites d'utilisation, ni les mêmes garanties sur les données. Choisir son outil, c'est éviter d'être bloqué en plein projet, ou d'envoyer un document confidentiel au mauvais endroit.
+
+## Quand l'utiliser
+
+- Au début du projet, pour l'équipe entière.
+- À chaque nouvelle activité : transcrire, synthétiser, explorer une direction artistique, coder.
+- Quand un outil atteint ses limites.
+
+## Comment faire
+
+```mermaid
+flowchart TD
+  A{"Le document est-il couvert par un NDA ?"} -- Oui --> B["Outil d'IA interne de l'entreprise, ou pas d'IA en ligne"]
+  A -- Non --> C{"Quelle tâche ?"}
+  C --> D["Transcrire"]
+  C --> E["Synthétiser, cadrer, rédiger"]
+  C --> F["Explorer une direction visuelle"]
+  C --> G["Coder un prototype"]
+  D --> H{"Les limites d'utilisation suffisent ?"}
+  E --> H
+  F --> H
+  G --> H
+  H -- Non --> I["Répartir entre deux outils"]
+  H -- Oui --> J["Un seul outil, et le contexte à jour"]
+  classDef stop fill:#0F0F0F,stroke:#0F0F0F,color:#FFFFFF
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class B stop
+  class I,J ia
+```
+
+Trois questions à se poser :
+
+1. **La confidentialité.** Avec un NDA, rien de couvert ne part vers une IA en ligne. Si l'entreprise a un outil d'IA interne sécurisé, c'est lui qu'il faut utiliser.
+2. **La tâche.** Une IA peut être meilleure pour explorer des images, une autre pour coder.
+3. **Les limites.** Une offre peut bloquer après un certain volume. Mieux vaut le savoir avant.
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a utilisé plusieurs outils, chacun pour une tâche :
+
+| Tâche | Outil utilisé |
+| --- | --- |
+| Transcrire les entretiens | Whisper |
+| Croiser des entretiens, cadrer, rédiger des documents | Claude |
+| Construire un deck, puis le modifier à la main | Claude, puis Figma |
+| Explorer et affiner une direction artistique | ChatGPT et son générateur d'images |
+| Préparer un prompt de passation pour une autre IA | ChatGPT |
+| Coder les prototypes | Claude |
+| Vérifier les liens, dans le prototype lui-même | Gemini |
+| Le design final | Figma, sans IA |
+
+Pour coder, l'IA a conseillé de mélanger deux outils : le plus performant pour les parties difficiles, celui aux limites plus larges pour le volume. C'est finalement un intervenant de l'atelier numérique de l'école qui a tranché : tout sur un seul outil.
+
+Une même équipe peut aussi constater que deux IA ne donnent pas les mêmes résultats sur la même demande, et les séparer selon ce qu'elles font le mieux.
+
+## Ce qu'il faut éviter
+
+- **Choisir seulement sur la qualité.** Les limites d'utilisation comptent autant : un outil bloqué au milieu du prototypage arrête le travail.
+- **Laisser l'IA choisir l'outil.** Ses recommandations changent ; quelqu'un qui connaît les contraintes techniques doit trancher.
+- **Perdre le contexte en changeant d'outil.** Voir [Passer le contexte d'une IA à l'autre](/methode/passer-le-contexte).
+- **Oublier la confidentialité.** Elle se décide avant d'envoyer quoi que ce soit.

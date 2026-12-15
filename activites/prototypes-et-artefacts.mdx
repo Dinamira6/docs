@@ -1,0 +1,76 @@
+---
+title: "Prototypes et artefacts"
+description: "Produire vite avec l'IA, itérer par retours précis, essayer et jeter, et garder la main sur l'identité."
+---
+
+**Phases :** Explore · **IA**
+
+## À quoi ça sert
+
+L'IA permet de produire vite une maquette cliquable, une animation ou un prototype qui tourne. On peut donc essayer une piste avant de la juger. Le travail du designer se déplace : cadrer, critiquer, choisir.
+
+## Quand l'utiliser
+
+- Pour essayer une piste avant d'en débattre.
+- Pour itérer sur des maquettes, une série de retours à la fois.
+- Pour passer d'une maquette à un prototype qui tourne sur le vrai support.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  A["Discuter avant de produire"] --> B["Prompt : support, maquettes, interdits"]
+  B --> C["Production par l'IA"]
+  C --> D["L'IA compare ses captures aux maquettes"]
+  D --> E["Critique précise, avec une capture"]
+  E --> C
+  E --> F["Piste abandonnée"]
+  E --> G["Version retenue"]
+  G --> H["Test sur le vrai support"]
+  H -- "trop lent, trop gourmand" --> B
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef gris fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
+  class A,E,G,H equipe
+  class B,C,D ia
+  class F gris
+```
+
+<Steps>
+  <Step title="Discuter avant de produire">
+    Demander à l'IA de réfléchir avec l'équipe avant de créer. Découper le travail en blocs, et justifier chaque état : si on le supprime, qu'est-ce que la personne perd ?
+  </Step>
+  <Step title="Tout dire dans le premier prompt">
+    Le support de la démo, les maquettes à reproduire fidèlement, la direction artistique et ce qu'on refuse. Voir [Bien structurer un prompt](/bases/structurer-un-prompt).
+  </Step>
+  <Step title="Critiquer précisément">
+    Point par point, avec une capture d'écran quand c'est visuel. Une version par série de retours.
+  </Step>
+  <Step title="Essayer, puis jeter sans regret">
+    Une piste maquettée se juge mieux qu'une piste discutée. Si elle ne marche pas, on l'abandonne.
+  </Step>
+  <Step title="Transformer la direction artistique en règles">
+    Une fois la direction choisie, la décrire en un prompt réutilisable, pour la garder cohérente d'une IA à l'autre.
+  </Step>
+  <Step title="Garder la main sur l'identité">
+    Le design final, la typographie, le nom se décident en équipe.
+  </Step>
+</Steps>
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a produit 13 versions de maquettes cliquables, une par série de retours : un personnage mal posé, trop de boutons, « le groupe se perd ».
+
+Quatre pistes ont été maquettées puis abandonnées après essai, par exemple une animation de transition au rendu pas propre, ou une commande vocale que le support ne permettait pas.
+
+Pour la direction artistique, l'IA a généré des variantes. L'équipe a rejeté celles qui étaient trop chargées ou qui trahissaient le concept, et elle est revenue à la première piste. Le design final a été fait à la main dans un outil de design.
+
+Un premier brief ne précisait pas le support : l'IA a construit une extension pour ordinateur au lieu d'une démo mobile. Le prompt a été réécrit, avec le support et les maquettes à reproduire, et l'IA a dû comparer ses captures aux maquettes.
+
+## Ce qu'il faut éviter
+
+- **Laisser l'IA lancer la production trop vite.**
+- **Accepter un premier jet au style générique « IA ».** Imposer une direction artistique et des interdits.
+- **Oublier le support.** Le dire dès le premier prompt.
+- **S'attacher à une piste.** Tester en vrai, et jeter sans regret.
+- **Juger un prototype seulement à l'écran.** Le tester sur le vrai support révèle la lenteur et la consommation. Voir [La sobriété](/methode/sobriete).

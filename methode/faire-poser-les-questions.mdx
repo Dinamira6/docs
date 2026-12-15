@@ -1,0 +1,86 @@
+---
+title: "Faire poser les questions par l'IA"
+description: "Au lieu de lui écrire un long brief, laisser l'IA questionner l'équipe jusqu'à comprendre, sans rien inventer."
+---
+
+**Phases :** Explore · **IA**
+
+## À quoi ça sert
+
+Une IA qui manque d'information comble les trous elle-même. Le résultat a l'air complet, mais il contient des choix que personne n'a faits.
+
+En lui demandant de poser des questions avant de produire, l'équipe garde la main sur le fond. L'IA sert à faire émerger ce que l'équipe a pensé, puis à le mettre en forme.
+
+## Quand l'utiliser
+
+- Pour développer un concept défini à l'oral, mais encore flou.
+- Pour cadrer un projet : les limites, la cible, ce qui doit vraiment marcher.
+- Pour rédiger un cahier des charges.
+- Chaque fois que le document produit engage des décisions de l'équipe.
+
+## Comment faire
+
+```mermaid
+flowchart TD
+  A["Débattre entre soi, sans IA"] --> B["Donner le contexte et la consigne : questionne-moi avant d'écrire"]
+  B --> C["L'IA pose une série de 3 à 4 questions, avec des options"]
+  C --> D["L'équipe répond, ou s'écarte des options proposées"]
+  D --> E{"L'IA peut-elle tout expliquer sans inventer ?"}
+  E -- Non --> C
+  E -- Oui --> F["L'IA reformule en quelques lignes"]
+  F --> G{"L'équipe valide ?"}
+  G -- Non --> C
+  G -- Oui --> H["L'IA rédige. Ce qui manque reste « À compléter »"]
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class A,D equipe
+  class B,C,F,H ia
+```
+
+<Steps>
+  <Step title="Débattre d'abord, sans IA">
+    L'équipe discute entre elle avant d'ouvrir l'IA. Les idées viennent d'elle ; l'IA vient ensuite pour formaliser.
+  </Step>
+  <Step title="Interdire à l'IA d'interpréter">
+    Dans le prompt : ne rien écrire tout de suite, ne rien compléter, demander ce qui manque.
+  </Step>
+  <Step title="Répondre par séries de questions">
+    Trois ou quatre questions à la fois, avec des options concrètes. On peut toujours répondre librement.
+  </Step>
+  <Step title="S'écarter des recommandations">
+    L'IA propose souvent une option « recommandée ». L'équipe la suit quand elle est d'accord, et la refuse sinon, en expliquant pourquoi.
+  </Step>
+  <Step title="Faire reformuler avant de rédiger">
+    L'IA résume ce qu'elle a compris. L'équipe valide ou corrige, puis seulement l'IA écrit.
+  </Step>
+</Steps>
+
+Extrait de consigne réutilisable :
+
+```text
+N'écris pas le document tout de suite. Ne complète rien par toi-même :
+si une information manque, tu me la demandes.
+Pose-moi tes questions par séries de 3 à 4, avec des options concrètes.
+Je peux toujours répondre librement.
+Challenge-moi : si une partie est floue ou contradictoire, dis-le
+et demande-moi comment je tranche. C'est moi qui décide.
+Avant de rédiger, reformule en 5 lignes et demande-moi de valider.
+Si une information manque encore, écris [À compléter] au lieu d'inventer.
+```
+
+## Un exemple
+
+Sur un projet de prévention des arnaques visant les seniors, une équipe devait cadrer son prototype avant de le produire.
+
+Après un débat à l'oral, elle a demandé à l'IA de lui poser toutes les questions nécessaires. L'IA a fait trois séries de questions pour le cadre, puis deux pour le cahier des charges.
+
+L'équipe a suivi certaines recommandations et en a refusé d'autres. Par exemple, l'IA proposait de donner de plus en plus d'autonomie à la personne au fil du temps. L'équipe a refusé : si la personne demande de l'aide, c'est qu'elle en a besoin, et on ne la ralentit pas.
+
+Il en est sorti un cadre clair, puis un cahier des charges où chaque fonction était marquée « réel » ou « simulé ».
+
+## Ce qu'il faut éviter
+
+- **Laisser l'IA produire trop vite.** Sans consigne, elle saute les questions et lance la production.
+- **Suivre toutes les options recommandées.** Elles restent des propositions de l'IA, pas des décisions de l'équipe.
+- **Perdre ses réponses.** Les réponses données en cliquant sur des boutons de choix ne restent pas toujours visibles à la relecture. Les noter à part.
+- **Remplacer le débat d'équipe par les questions de l'IA.** Elles aident à formaliser, pas à décider.

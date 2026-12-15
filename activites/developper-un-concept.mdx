@@ -1,0 +1,65 @@
+---
+title: "Développer un concept"
+description: "Passer d'une idée dite à l'oral à un concept écrit et prototypé, sans que l'IA y mette ses propres choix."
+---
+
+**Phases :** Explore · **IA**
+
+## À quoi ça sert
+
+Une idée trouvée en équipe tient en quelques phrases. Pour la présenter, il faut un scénario, un fonctionnement, des écrans. L'IA aide à étoffer, mettre en forme et prototyper, à condition qu'elle ne remplisse pas les trous avec ses propres idées.
+
+## Quand l'utiliser
+
+Après l'idéation, quand l'équipe a choisi ses concepts et doit les présenter.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  A["Concept défini à l'oral, en équipe"] --> B["Même prompt pour tous les concepts"]
+  B --> C["L'IA questionne, relève les contradictions"]
+  C --> D["L'IA reformule, l'équipe valide"]
+  D --> E["Document sur une trame commune"]
+  E --> F["Prototype rapide"]
+  F --> G["Retours"]
+  G -- "on revient aux constats" --> A
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class A,G equipe
+  class B,C,D,E,F ia
+```
+
+L'IA ne doit pas interpréter. Quatre règles :
+
+1. **Elle pose des questions** pour comprendre ce que l'équipe a pensé.
+2. **Elle ne complète rien :** ce qui manque reste « À compléter ».
+3. **Elle relève les contradictions :** un objet de trop, une idée qui existe déjà chez le partenaire.
+4. **Elle reformule avant d'écrire :** l'équipe valide d'abord.
+
+Voir [Faire poser les questions par l'IA](/methode/faire-poser-les-questions) pour la consigne à donner.
+
+Une trame commune aide à comparer les concepts. Par exemple, sur deux pages :
+
+| Page 1 : comprendre en 30 secondes | Page 2 : comment ça marche |
+| --- | --- |
+| Le nom et le concept en une phrase | Le fonctionnement et les interactions |
+| L'intention | Où ça vit, chez la personne et chez le partenaire |
+| L'image à dessiner | Les pistes techniques |
+| Le problème, avec une preuve tirée de la recherche | Pourquoi c'est différent de l'existant |
+| Le scénario en 4 cases | Les questions pour les intervenants |
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a d'abord défini ses concepts à l'oral, avant toute utilisation de l'IA. Chacun a ensuite développé le sien avec le même prompt : il posait le contexte du projet, les lignes rouges de la cible et ce que le partenaire faisait déjà, puis obligeait l'IA à questionner avant d'écrire.
+
+L'IA a posé des questions au lieu de supposer, et n'a rien ajouté de son propre chef. Les concepts ont ensuite été prototypés sous forme d'artefacts de design.
+
+Les retours ont été francs : deux concepts disaient la même chose, il fallait un seul axe, plus de contexte, une identité. L'équipe est revenue aux constats de sa recherche pour les repenser.
+
+## Ce qu'il faut éviter
+
+- **Ouvrir l'IA avant d'avoir défini le concept.** Les idées doivent venir de l'équipe.
+- **La laisser compléter.** Un document qui a l'air fini peut contenir des choix que personne n'a faits.
+- **Oublier l'existant.** Donner à l'IA ce que le partenaire fait déjà, pour qu'elle le signale.
+- **Prendre une critique jouée par l'IA pour un retour utilisateur.** Demander à l'IA de critiquer « dans la peau de la cible » donne des pistes, pas un test.

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Concevoir avec l'IA",
+  "colors": {
+    "primary": "#FF5A20",
+    "light": "#FF5A20",
+    "dark": "#0F0F0F"
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Accueil",
+        "pages": ["index"]
+      },
+      {
+        "group": "1. Les bases",
+        "pages": [
+          "bases/demarrer",
+          "bases/choisir-son-ia",
+          "bases/structurer-un-prompt"
+        ]
+      },
+      {
+        "group": "2. Travailler avec l'IA",
+        "pages": [
+          "methode/espace-de-travail",
+          "methode/faire-poser-les-questions",
+          "methode/passer-le-contexte",
+          "methode/critiquer-et-verifier",
+          "methode/quand-ne-pas-utiliser-l-ia",
+          "methode/sobriete",
+          "methode/travailler-en-equipe"
+        ]
+      },
+      {
+        "group": "3. Par activité",
+        "pages": [
+          "activites/recherche-et-veille",
+          "activites/entretiens-et-synthese",
+          "activites/ideation",
+          "activites/developper-un-concept",
+          "activites/cadrer-un-prototype",
+          "activites/prototypes-et-artefacts",
+          "activites/tester",
+          "activites/presenter"
+        ]
+      },
+      {
+        "group": "4. Ressources",
+        "pages": [
+          "ressources/modeles-de-prompts",
+          "ressources/fiches-types",
+          "ressources/glossaire",
+          "ressources/retours-d-experience"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+---
+title: "Entretiens et synthèse"
+description: "Mener les entretiens soi-même, puis utiliser l'IA pour transcrire, croiser et repérer ses propres biais."
+---
+
+**Phases :** Discover · **IA**
+
+## À quoi ça sert
+
+Les entretiens sont la matière première d'un projet. L'IA ne les mène pas, mais elle fait gagner du temps sur la suite : transcrire, synthétiser, croiser plusieurs entretiens. Elle peut aussi repérer ce que l'équipe ne voit pas, y compris dans sa propre façon de questionner.
+
+## Quand l'utiliser
+
+- Après chaque entretien, pour transcrire.
+- Quand plusieurs entretiens sont faits, pour les croiser.
+- Avant une nouvelle série d'entretiens, pour vérifier son guide.
+- Après un échange avec un intervenant, pour en garder une trace utilisable par l'IA.
+
+## Comment faire
+
+```mermaid
+flowchart LR
+  G["Guide d'entretien"] --> E["Entretiens, menés par l'équipe"]
+  E --> T["Transcription automatique"]
+  T --> C["Croisement et synthèse par l'IA"]
+  C --> B["Biais repérés dans les questions"]
+  B -- "on corrige le guide" --> G
+  C --> I["Insights, classés par niveau de preuve"]
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  class G,E equipe
+  class T,C,B,I ia
+```
+
+<Steps>
+  <Step title="Écrire le guide d'entretien">
+    Ne pas présenter sa solution avant l'entretien, pour ne pas orienter les réponses.
+  </Step>
+  <Step title="Séparer deux protocoles">
+    Le vécu (« racontez-moi ce qui vous est arrivé ») et la projection (« et s'il se passait ça ? ») ne produisent pas les mêmes données. Les mener et les restituer séparément.
+  </Step>
+  <Step title="Enregistrer et transcrire">
+    Avec l'accord des personnes. Marquer les passages incertains de la transcription.
+  </Step>
+  <Step title="Croiser avec l'IA">
+    Donner toutes les transcriptions à l'IA et demander une synthèse croisée : une fiche par entretien, un tableau croisé, des insights avec leur niveau de preuve.
+  </Step>
+  <Step title="Lui demander de critiquer la méthode">
+    Pas seulement les réponses : aussi la façon dont les questions ont été posées.
+  </Step>
+</Steps>
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, une équipe a interrogé des experts : un ingénieur réseau, un étudiant en informatique, un contact se présentant comme hacker, et une juriste. Deux entretiens ont été transcrits avec Whisper.
+
+En croisant les entretiens, l'IA a relevé que les questions de l'équipe orientaient les experts vers la technique et vers une solution déjà ficelée : bonnes sur le « comment », faibles sur le « qui ».
+
+L'équipe a réécrit son guide avant de rencontrer les seniors : ils ont raconté leur vécu, sans être influencés.
+
+Le même réflexe a servi plus tard : les échanges avec les intervenants étaient enregistrés, transcrits, puis donnés à l'IA pour en tirer des réponses et un plan d'action.
+
+## Ce qu'il faut éviter
+
+- **Présenter sa solution en début d'entretien.**
+- **Mélanger vécu et projection** dans un même protocole ou une même restitution.
+- **Citer une transcription sans la réécouter.** Elle est approximative dans le bruit.
+- **Garder des données sensibles dans le contexte.** Si un interlocuteur partage des données qu'on ne devrait pas détenir, on documente leur existence, pas leur contenu.
+- **Citer sans pouvoir le prouver.** Un verbatim doit venir d'une transcription, et la façon dont on l'a recueilli doit pouvoir être racontée.

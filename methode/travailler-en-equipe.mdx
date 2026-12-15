@@ -1,0 +1,57 @@
+---
+title: "Travailler en équipe avec l'IA"
+description: "Chacun a son IA et ses conversations. Comment garder un même contexte, une même trame et une même façon de noter."
+---
+
+**Phases :** Discover · Explore · **IA**
+
+## À quoi ça sert
+
+Dans une équipe, chacun travaille avec sa propre IA, dans ses propres conversations. Sans règles communes, chaque IA a une version différente du projet, et chaque membre note à sa façon. Les résultats ne se comparent plus, et personne ne peut reprendre le travail d'un autre.
+
+## Quand l'utiliser
+
+Dès que plus d'une personne travaille avec l'IA sur le même projet.
+
+## Comment faire
+
+```mermaid
+flowchart TD
+  C["Un contexte commun, à jour"] --> M1["Membre 1 et son IA"]
+  C --> M2["Membre 2 et son IA"]
+  C --> M3["Membre 3 et son IA"]
+  P["Un même prompt, une même trame"] --> M1
+  P --> M2
+  P --> M3
+  M1 --> R["Des résultats comparables"]
+  M2 --> R
+  M3 --> R
+  R --> D["L'équipe juge et décide ensemble"]
+  D --> C
+  classDef commun fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
+  classDef equipe fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
+  class C,P commun
+  class D equipe
+```
+
+- **Un contexte commun.** Le même contexte à jour pour tous, quelle que soit l'IA de chacun. Voir [Créer son espace de travail IA](/methode/espace-de-travail).
+- **Un même prompt pour une même tâche.** Quand chacun développe un concept, le même prompt donne la même trame, et les concepts deviennent comparables.
+- **Un référent qui tourne.** Une personne différente anime chaque séance et la note.
+- **Une règle de modification.** Une seule personne modifie une même page à la fois.
+- **Enregistrer et transcrire les échanges.** Les discussions d'équipe et les retours des intervenants, transcrits, donnent à l'IA le contexte dans les mots de l'équipe.
+- **Juger ensemble.** L'IA produit, mais c'est le groupe qui juge les maquettes et tranche.
+
+## Un exemple
+
+Sur un projet de prévention des arnaques, chaque membre d'une équipe de quatre a développé son concept avec le même prompt. Le prompt posait le contexte commun, puis demandait à l'IA de questionner avant d'écrire. Les concepts sont sortis sur la même trame, prêts à être comparés.
+
+Plus tard, chaque membre a relevé sa propre façon de travailler avec l'IA en utilisant le même prompt d'interview. Les relevés ont pu être rassemblés pour expliquer la méthode de toute l'équipe.
+
+Les retours des intervenants arrivaient par des transcriptions prises par le groupe et données à l'IA. Le groupe jugeait ensuite les maquettes : « le groupe se perd, trop de boutons ».
+
+## Ce qu'il faut éviter
+
+- **Travailler sur des copies.** Un dossier mal synchronisé, sur un ordinateur où le partage ne fonctionne pas, devient une copie que les autres ne voient pas.
+- **Laisser chaque IA avec sa version du projet.** Une décision prise dans une conversation doit être reportée dans le contexte commun.
+- **Perdre les réponses données à l'IA.** Les réponses données en cliquant sur des boutons de choix ne restent pas toujours visibles : les noter là où l'équipe peut les relire.
+- **Enregistrer sans accord.** Prévenir les personnes avant d'enregistrer un échange.

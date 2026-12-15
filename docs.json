@@ -1,33 +1,48 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "almond",
   "name": "Concevoir avec l'IA",
   "colors": {
-    "primary": "#FF5A20",
-    "light": "#FF5A20",
-    "dark": "#0F0F0F"
+    "primary": "#FF7A1A",
+    "light": "#FF9B6A",
+    "dark": "#C4471A"
   },
   "fonts": {
-    "family": "Inter"
+    "family": "Allo",
+    "source": "/fonts/Allo.woff2",
+    "format": "woff2"
+  },
+  "appearance": {
+    "default": "light"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "styling": {
+    "eyebrows": "section"
   },
   "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Accueil",
+          "icon": "house",
+          "href": "/"
+        }
+      ]
+    },
     "groups": [
       {
-        "group": "Accueil",
-        "pages": [
-          "index"
-        ]
-      },
-      {
-        "group": "1. Les bases",
+        "group": "Les bases",
         "pages": [
           "bases/demarrer",
           "bases/choisir-son-ia",
           "bases/structurer-un-prompt"
-        ]
+        ],
+        "icon": "sprout"
       },
       {
-        "group": "2. Travailler avec l'IA",
+        "group": "Travailler avec l'IA",
         "pages": [
           "methode/espace-de-travail",
           "methode/faire-poser-les-questions",
@@ -36,10 +51,11 @@
           "methode/quand-ne-pas-utiliser-l-ia",
           "methode/sobriete",
           "methode/travailler-en-equipe"
-        ]
+        ],
+        "icon": "layers"
       },
       {
-        "group": "3. Par activité",
+        "group": "Par activité",
         "pages": [
           "activites/recherche-et-veille",
           "activites/entretiens-et-synthese",
@@ -49,15 +65,29 @@
           "activites/prototypes-et-artefacts",
           "activites/tester",
           "activites/presenter"
-        ]
+        ],
+        "icon": "compass"
       },
       {
-        "group": "4. Ressources",
+        "group": "Ressources",
         "pages": [
           "ressources/modeles-de-prompts",
           "ressources/fiches-types",
           "ressources/glossaire"
-        ]
+        ],
+        "icon": "package"
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Glossaire",
+        "href": "/ressources/glossaire"
+      },
+      {
+        "label": "Modèles de prompts",
+        "href": "/ressources/modeles-de-prompts"
       }
     ]
   }

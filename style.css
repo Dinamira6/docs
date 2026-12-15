@@ -1,67 +1,203 @@
-/* Fiche d'en-tête : phase, IA, thèmes, lecture */
-.fiche {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.45rem 1.25rem;
-  align-items: center;
-  margin: 0.25rem 0 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(140, 140, 140, 0.25);
-  font-size: 0.85rem;
+/* =========================================================
+   Concevoir avec l'IA · habillage Mintlify
+   Source de vérité visuelle : reference/maquette.html
+   Mintlify charge automatiquement tout fichier .css du dossier
+   qui contient docs.json. Ne rien importer ailleurs.
+   Sélecteurs vérifiés avec `mint dev` sur le thème almond :
+   data-layout-item, data-component-part, et les id / classes
+   sémantiques de Mintlify (#content-container, #page-title,
+   .eyebrow, .nav-anchor, .sidebar-group, .callout…). Aucune
+   classe utilitaire (Tailwind) n'est ciblée.
+   ========================================================= */
+
+/* ---------- 1. Jetons ---------- */
+:root{
+  --sidebar-width:18rem;
+
+  --ia-frame:#faf9f7;        /* fond de page et de la sidebar (blanc cassé) */
+  --ia-panel:#ffffff;        /* volet de contenu */
+  --ia-ink:#141413;          /* texte principal */
+  --ia-mute:#6b6a66;         /* texte secondaire, articles de la sidebar */
+  --ia-line:#e6e4df;         /* filets internes seulement (jamais autour du volet) */
+  --ia-soft:#f6f5f2;         /* survol léger */
+
+  --ia-acc:#ff7a1a;          /* orange Molo */
+  --ia-acc-soft:#fdeee6;     /* fond pêche (en-tête d'article, élément actif) */
+  --ia-acc-ink:#c4471a;      /* texte orange lisible */
+
+  /* Carte Molo : dégradé blanc, bordure blanche 4 px, ombre en couches */
+  --ia-card:linear-gradient(180deg,#f8f8f8,#ffffff);
+  --ia-card-border:#ffffff;
+  --ia-sh:0 52px 15px #0000,0 33px 13px #00000003,0 19px 11px #00000005,0 8px 8px #00000008,0 2px 5px #0000000a;
+  --ia-sh-hover:0 2px 5px #0000000d,0 14px 28px #00000010;
+
+  /* Volet de contenu : AUCUN contour, seulement cette ombre */
+  --ia-panel-sh:0 1px 3px #00000008,0 18px 50px #0000000b;
+
+  /* Rayons (fallback) et squircle si le navigateur le gère */
+  --ia-r-btn:14px;  --ia-r-btn-sq:22px;
+  --ia-r-card:24px; --ia-r-card-sq:40px;
+  --ia-r-hero:18px; --ia-r-hero-sq:44px;
+  --ia-r-panel:22px;--ia-r-panel-sq:46px;
 }
-.fiche-label {
-  color: #8C8C8C;
-}
-.fiche-valeurs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.tag {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(140, 140, 140, 0.14);
-  color: inherit;
-  font-size: 0.8rem;
-  line-height: 1.5;
-}
-.tag-ia {
-  background: #FF5A20;
-  color: #FFFFFF;
-}
-.tag-sans {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px currentColor;
+.dark{
+  --ia-frame:#141413; --ia-panel:#1a1a19; --ia-ink:#f2f1ee; --ia-mute:#a3a19b;
+  --ia-line:#2c2b29; --ia-soft:#222120; --ia-acc-soft:#3a2216; --ia-acc-ink:#ff9b6a;
+  --ia-card:linear-gradient(180deg,#232220,#1c1b1a); --ia-card-border:#2a2927;
 }
 
-/* Encadré d'exemple, séparé du texte général */
-.exemple {
-  margin: 1rem 0 1.5rem;
-  padding: 1rem 1.25rem 0.25rem;
-  border-radius: 0.75rem;
-  background: rgba(140, 140, 140, 0.1);
-  border-left: 3px solid #8C8C8C;
-}
-.exemple > p:first-child {
-  margin-top: 0;
-}
-.exemple-titre {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #8C8C8C;
-  margin-bottom: 0.25rem;
-}
+/* ---------- 2. Police : Allo, roundness 50 (valeur par défaut de l'axe ROND) ---------- */
+html,body{font-optical-sizing:auto;font-variation-settings:"ROND" 50}
+h1,h2,h3,#page-title{letter-spacing:-.015em}
 
-.video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.75rem;
-  margin: 0.5rem 0 0.25rem;
+/* ---------- 3. Cadre : sidebar sur blanc cassé, volet blanc détaché sans contour ---------- */
+html:root,body,[data-layout-item="sidebar"],[data-layout-item="topbar"]{background:var(--ia-frame) !important}
+/* Le volet blanc d'almond est main#content-container (le contenu est à l'intérieur, dans [data-layout-item="content"]) */
+#content-container{
+  background:var(--ia-panel) !important;
+  border:0 !important; outline:0 !important;
+  box-shadow:var(--ia-panel-sh) !important;
+  border-radius:var(--ia-r-panel);
 }
-.legende {
-  font-size: 0.8rem;
-  color: #8C8C8C;
-  margin-top: 0;
-}
+@supports (corner-shape:squircle){#content-container{border-radius:var(--ia-r-panel-sq);corner-shape:squircle}}
+/* retirer tout filet de séparation dans le volet (sous l'en-tête, etc.) */
+#content-container hr,.almond-nav-bottom-section-divider{border-color:transparent;background:transparent}
+
+/* ---------- 4. Sidebar ---------- */
+/* Catégorie : noir, gras, icône à gauche */
+.sidebar-group-header,.sidebar-title{color:var(--ia-ink) !important;font-weight:600;font-size:15px}
+.sidebar-group-icon{color:var(--ia-ink) !important}
+/* filet vertical fin à gauche de la liste d'articles */
+.sidebar-group{margin-left:1.4rem;border-left:1px solid var(--ia-line);padding-left:.25rem}
+/* Articles : gris, survol léger, actif en pêche + orange */
+.sidebar-group>li>a{color:var(--ia-mute) !important;font-size:14.5px;border-radius:10px;padding-left:.75rem !important}
+.sidebar-group>li>a:hover{color:var(--ia-ink) !important;background:var(--ia-soft)}
+.sidebar-group>li>a[aria-current="page"]{color:var(--ia-acc-ink) !important;background:var(--ia-acc-soft) !important;font-weight:500;text-shadow:none !important}
+/* Bouton Accueil (global anchor) et recherche en haut : boutons clairs Molo */
+.nav-anchor,[data-layout-item="search-entry"]{
+  background:linear-gradient(180deg,#f5f5f5,#fff);border:2px solid #fff;
+  box-shadow:0 2px 5px #0000000f;border-radius:var(--ia-r-btn);min-height:44px}
+.nav-anchor{align-items:center;color:var(--ia-ink) !important;font-weight:500;padding-left:.9rem !important}
+.dark .nav-anchor,.dark [data-layout-item="search-entry"]{background:linear-gradient(180deg,#252422,#1e1d1c);border-color:#2a2927}
+@supports (corner-shape:squircle){.nav-anchor,[data-layout-item="search-entry"]{border-radius:var(--ia-r-btn-sq);corner-shape:squircle}}
+
+/* ---------- 5. Boutons Molo (classes réutilisables) ---------- */
+.ia-b1,.ia-b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:var(--ia-r-btn);font-weight:650;cursor:pointer;transition:transform .2s}
+.ia-b1{background:linear-gradient(180deg,#1a1a1a,#474747);border:2px solid #494747;color:#fff !important;box-shadow:0 2px 5px #0000000a}
+.ia-b2{background:linear-gradient(180deg,#f5f5f5,#fff);border:2px solid #fff;color:#4a4a4a !important;box-shadow:0 2px 5px #0000000f;font-weight:600}
+.ia-b1:active,.ia-b2:active{transform:scale(.97)}
+@supports (corner-shape:squircle){.ia-b1,.ia-b2{border-radius:var(--ia-r-btn-sq);corner-shape:squircle}}
+
+/* ---------- 6. Page d'accueil ---------- */
+/* La home reste en mode par défaut (pour garder la sidebar) : on masque son en-tête et sa table des matières.
+   Remplacer "/" par le chemin réel de la home si ce n'est pas la racine. */
+html[data-current-path="/"] [data-layout-item="page-header"],
+html[data-current-path="/"] [data-layout-item="toc"],
+html[data-current-path="/"] [data-layout-item="pagination"],
+html[data-current-path="/"] [data-layout-item="footer"]{display:none}
+
+.ia-hero{position:relative;overflow:hidden;border-radius:var(--ia-r-hero);text-align:center;color:#1d0f08;
+  padding:clamp(40px,7vw,96px) 20px clamp(36px,6vw,80px);margin-bottom:8px;
+  background:radial-gradient(60% 90% at 12% 18%,#ffd9bf 0,transparent 60%),radial-gradient(55% 80% at 88% 30%,#ff9a62 0,transparent 62%),radial-gradient(70% 90% at 60% 110%,#f26a2e 0,transparent 60%),radial-gradient(50% 60% at 25% 100%,#ffc7a3 0,transparent 70%),#ffe8d8}
+@supports (corner-shape:squircle){.ia-hero{border-radius:var(--ia-r-hero-sq);corner-shape:squircle}}
+.ia-hero::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ia-hero::after{content:"";position:absolute;inset:-20% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff55;box-shadow:0 0 0 60px #ffffff10,0 0 0 140px #ffffff0c;pointer-events:none}
+.ia-hero>*{position:relative;z-index:1}
+.ia-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 14px;font-weight:600;letter-spacing:-.02em;color:#1d0f08}
+/* les titres Mintlify sont en flex : on les recentre */
+.ia-hero h1{justify-content:center}
+.ia-search .icon{background-color:currentColor !important;flex:none}
+.ia-hero p{margin:0 auto 28px;max-width:560px;font-size:clamp(16px,1.6vw,18px);color:#4a2a1a}
+.ia-search{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;width:100%;
+  background:linear-gradient(180deg,#f8f8f8,#fff);border:4px solid #fff;border-radius:var(--ia-r-btn-sq);
+  padding:4px 4px 4px 16px;box-shadow:0 2px 5px #0000000a,0 19px 30px #b73c121a;color:#7a5a4a;font-size:16px;cursor:text;text-align:left}
+.ia-search span{flex:1}
+.ia-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.ia-chips a{font-size:14.5px;min-height:40px;text-decoration:none}
+
+.ia-sec{margin-top:clamp(32px,4vw,56px)}
+.ia-sec h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;margin:0 0 6px;font-weight:600}
+.ia-lead{color:var(--ia-mute);margin:0 0 24px}
+
+/* Réponses rapides : bento de cartes Molo, survol léger */
+.ia-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ia-card{background:var(--ia-card);border:4px solid var(--ia-card-border);box-shadow:var(--ia-sh);border-radius:var(--ia-r-card);
+  padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;min-height:170px;text-decoration:none !important;color:var(--ia-ink) !important;transition:box-shadow .3s}
+@supports (corner-shape:squircle){.ia-card,.ia-phase{border-radius:var(--ia-r-card-sq);corner-shape:squircle}}
+.ia-card:hover{box-shadow:var(--ia-sh-hover)}
+.ia-card h3{margin:0;font-size:clamp(19px,1.7vw,22px);font-weight:650;line-height:1.15}
+.ia-card p{margin:0;color:var(--ia-mute);font-size:14.5px;line-height:1.45}
+.ia-more{margin-top:auto;font-size:14px;color:var(--ia-mute);opacity:0;transform:translateX(-4px);transition:all .25s}
+.ia-card:hover .ia-more{opacity:1;transform:none;color:var(--ia-ink)}
+.ia-big{grid-column:span 2;grid-row:span 2}
+.ia-big h3{font-size:clamp(26px,2.8vw,34px);line-height:1.08}
+.ia-big .ia-more{opacity:1;transform:none}
+.ia-wide{grid-column:span 2}
+
+/* Phases : 4 cartes, dégradé orange simple + liens au survol */
+.ia-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.ia-phase{position:relative;overflow:hidden;isolation:isolate;background:var(--ia-card);border:4px solid var(--ia-card-border);box-shadow:var(--ia-sh);
+  border-radius:26px;padding:20px 20px 22px;min-height:340px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.3,1.3,.45,1),box-shadow .4s}
+.ia-phase::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;
+  background:radial-gradient(120% 80% at 70% 110%,#f26a2e 0,#ff9a5c 30%,#ffd3b3 58%,transparent 80%)}
+.ia-gate{font-size:13px;color:var(--ia-mute)}
+.ia-phase h3{margin:6px 0 8px;font-size:clamp(24px,2.3vw,30px);font-weight:650;line-height:1.05}
+.ia-phase p{margin:0;color:var(--ia-mute);font-size:15px;line-height:1.4}
+.ia-links{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;opacity:0;transform:translateY(8px);transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.ia-links a{font-size:15.5px;font-weight:550;line-height:1.3;padding:4px 0;color:#2a1206 !important;text-decoration:underline;text-decoration-color:#2a120640;text-underline-offset:4px;border:0}
+.ia-links a:hover{text-decoration-color:#2a1206}
+.ia-links span{font-size:15px;color:var(--ia-mute)}
+.ia-phase:hover,.ia-phase:focus-within{transform:translateY(-10px);box-shadow:0 2px 5px #0000000d,0 24px 40px -10px #e8430f40}
+.ia-phase:hover::before,.ia-phase:focus-within::before{opacity:1}
+.ia-phase:hover .ia-links,.ia-phase:focus-within .ia-links{opacity:1;transform:none}
+.ia-phase:hover h3,.ia-phase:hover .ia-gate,.ia-phase:focus-within h3{color:#1d0f08}
+.ia-phase:hover p,.ia-phase:focus-within p{color:#4a2a1a}
+.ia-off h3{color:var(--ia-mute)}
+.ia-off::before{background:radial-gradient(60% 40% at 50% 100%,#dcd9d3 0,#dcd9d300 100%),linear-gradient(180deg,#fff0 40%,#f1efeb 100%)}
+.ia-off:hover{box-shadow:var(--ia-sh)}
+.ia-across{margin-top:22px;font-size:15px;color:var(--ia-mute);line-height:1.9}
+.ia-across a{color:var(--ia-ink) !important;text-decoration:underline;text-decoration-color:var(--ia-line);text-underline-offset:4px;margin-right:14px;display:inline-block;border:0}
+.ia-across a:hover{text-decoration-color:var(--ia-acc)}
+@media (hover:none){.ia-links{opacity:1;transform:none}.ia-more{opacity:1;transform:none}}
+
+/* ---------- 7. Article ---------- */
+/* En-tête d'article : bande pêche arrondie avec trame de points orange à droite */
+[data-layout-item="page-header"]{position:relative;overflow:hidden;background:var(--ia-acc-soft);border-radius:var(--ia-r-hero);padding:clamp(28px,4vw,48px)}
+@supports (corner-shape:squircle){[data-layout-item="page-header"]{border-radius:var(--ia-r-hero-sq);corner-shape:squircle}}
+[data-layout-item="page-header"]::after{content:"";position:absolute;right:-40px;top:-60px;width:min(46%,380px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffb38a 0 14%,transparent 15%) 0 0/22px 22px;opacity:.7;
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+[data-layout-item="page-header"] .eyebrow{color:var(--ia-acc-ink);font-weight:500}
+#page-title{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+[data-layout-item="page-header"]>.prose{color:var(--ia-mute);font-size:17px}
+
+/* Étiquettes de phase (à poser en haut de chaque article) */
+.ia-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px}
+.ia-tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--ia-panel);border:1px solid var(--ia-line)}
+.ia-tags .ia-p{border-color:var(--ia-acc);color:var(--ia-acc-ink)}
+
+/* Composants Mintlify dans le style Molo */
+[data-component-part="step-indicator"]{background:var(--ia-acc-soft) !important;color:var(--ia-acc-ink) !important;border-radius:9px}
+.callout{border:0 !important;border-radius:14px}
+.callout[data-callout-type="warning"]{background:var(--ia-acc-soft) !important}
+.callout[data-callout-type="info"],.callout[data-callout-type="note"],.callout[data-callout-type="tip"],.callout[data-callout-type="check"]{background:var(--ia-soft) !important}
+.dark .callout{background:var(--ia-soft) !important}
+#content video,#content img,#content iframe{border-radius:20px}
+[data-layout-item="toc-item-link"]{color:var(--ia-mute)}
+[data-component-part="pagination-prev"],[data-component-part="pagination-next"]{border:4px solid var(--ia-card-border) !important;background:var(--ia-card);box-shadow:var(--ia-sh);border-radius:14px}
+
+/* ---------- 8. Responsive ---------- */
+@media (max-width:980px){.ia-bento,.ia-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-phase{min-height:280px}}
+@media (max-width:560px){.ia-bento,.ia-phases{grid-template-columns:minmax(0,1fr)}.ia-big,.ia-wide{grid-column:auto;grid-row:auto}}
+@media (prefers-reduced-motion:reduce){.ia-phase,.ia-phase::before,.ia-links,.ia-card,.ia-more{transition:none}}
+
+/* ---------- 9. Ajustements au thème almond (vérifiés avec mint dev) ---------- */
+/* Les liens de la prose Mintlify sont en gras : les cartes et la ligne « toutes phases » restent en graisse normale */
+.ia-card,.ia-card p,.ia-across a{font-weight:400}
+.ia-card h3,.ia-phase h3,.ia-sec h2{color:var(--ia-ink)}
+.ia-phase:hover h3,.ia-phase:focus-within h3{color:#1d0f08}
+.ia-off h3,.ia-off:hover h3{color:var(--ia-mute)}
+/* Texte d'invite de la recherche : une seule ligne, coupé par des points de suspension sur mobile (comme la maquette) */
+.ia-search span:not(.ia-b1){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* En sombre, la prose ajoute un filet orange sous les liens : les cartes gardent leur bordure */
+.ia-card{border:4px solid var(--ia-card-border) !important}

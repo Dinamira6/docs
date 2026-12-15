@@ -1,118 +1,78 @@
 ---
 title: "Concevoir avec l'IA"
-description: "Un support de travail pour les équipes de conception : où l'IA aide, où elle s'arrête, et comment s'en servir."
+description: "Méthodes, outils et bons réflexes pour utiliser l'IA à chaque étape de la conception d'un produit."
+mode: "wide"
 ---
 
-Cette documentation s'adresse aux équipes de conception qui veulent intégrer l'IA à leurs projets, et l'expliquer aux autres métiers.
+{/* Page d'accueil. Mode par défaut pour garder la sidebar ; l'en-tête et la table des matières
+    sont masqués par style.css (html[data-current-path="/"]). */}
 
-Elle ne décrit pas une méthode IA à part. Elle décrit une façon de concevoir où l'IA est un outil parmi d'autres : elle propose, le designer décide. Elle dit aussi **où l'IA s'arrête**.
+<div className="ia-hero">
+  <h1>Concevoir avec l'IA</h1>
+  <p>Méthodes, outils et bons réflexes pour utiliser l'IA à chaque étape de la conception d'un produit, même si vous débutez.</p>
+  <button className="ia-search" type="button" aria-label="Rechercher dans la documentation">
+    <Icon icon="search" size={18} />
+    <span>Que cherchez-vous ? Ex. vérifier une source</span>
+    <span className="ia-b1" style={{flex:"none"}}>Rechercher</span>
+  </button>
+  <div className="ia-chips">
+    <a className="ia-b2" href="/bases/structurer-un-prompt">Écrire un prompt</a>
+    <a className="ia-b2" href="/methode/critiquer-et-verifier">Vérifier un résultat</a>
+    <a className="ia-b2" href="/methode/sobriete">Consommer moins</a>
+  </div>
+</div>
 
-Les exemples viennent d'un projet mené avec Orange, de septembre à décembre 2026, sur la prévention des arnaques qui visent les seniors.
+<div className="ia-sec">
+  <h2>Réponses rapides</h2>
+  <p className="ia-lead">Les questions qu'on se pose le plus souvent en commençant.</p>
+  <div className="ia-bento">
+    <a className="ia-card ia-big" href="/bases/demarrer"><h3>Je débute avec l'IA sur un projet</h3><p>La première séance, pas à pas : élargir les pistes, poser le cadre, garder la trace dès le premier jour.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card" href="/bases/structurer-un-prompt"><h3>Bien structurer un prompt</h3><p>Contexte, contraintes, et ce qu'on ne veut pas.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card" href="/bases/choisir-son-ia"><h3>Quel outil pour quoi&nbsp;?</h3><p>Choisir son IA selon la tâche et les limites.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card" href="/methode/critiquer-et-verifier"><h3>Vérifier ce que l'IA produit</h3><p>Chiffres inventés, accord trop facile : les réflexes.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card" href="/methode/travailler-en-equipe"><h3>Expliquer son usage à un autre métier</h3><p>Partager le contexte et la méthode.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card ia-wide" href="/ressources/fiches-types"><h3>Garder la trace : le journal en 5 temps</h3><p>Prompt, résultat brut, critique, transformation, décision. Un modèle prêt à copier.</p><span className="ia-more">Lire l'article →</span></a>
+    <a className="ia-card ia-wide" href="/ressources/modeles-de-prompts"><h3>Modèles de prompts</h3><p>Des prompts prêts à adapter pour la recherche, la synthèse, l'idéation et le prototype.</p><span className="ia-more">Lire l'article →</span></a>
+  </div>
+</div>
 
-## Un projet type, étape par étape
-
-La frise suit le cycle de vie produit d'Orange. Le projet couvre les phases **Discovery** et **Definition**, et le début de **Product development**. Le Run est hors périmètre. Chaque étape indique si l'IA y est utile ou non.
-
-```mermaid
-flowchart LR
-  I["Idée"] -->|Go to Discover| DISC
-  subgraph DISC["Discovery"]
-    direction LR
-    subgraph P["Problem validation"]
-      P1["Démarrer"] --> P2["Recherche et veille"] --> P3["Entretiens et synthèse"]
-    end
-    subgraph S["Solution validation"]
-      S1["Idéation"] --> S2["Développer un concept"]
-    end
-    P --> S
-  end
-  subgraph DEF["Definition"]
-    direction LR
-    subgraph B["Business validation"]
-      B1["Cadrer un prototype"] --> B2["Prototyper"]
-    end
-  end
-  subgraph DEV["Product development (début)"]
-    D1["Tester"]
-  end
-  T["Technical validation<br/>Cadrer un prototype"]
-  DISC -->|Go to Explore| DEF
-  DEF -->|Go to Build| DEV
-  DEV -->|Go to Launch| RUN["Run"]
-  DISC -.- T
-  T -.- DEF
-  X["Présenter, à chaque porte"]
-  classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
-  classDef sansia fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
-  classDef vide fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
-  classDef hors fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C,stroke-dasharray:4 3
-  class P1,P2,P3,S2,B1,B2,T,X ia
-  class I,S1 sansia
-  class D1 vide
-  class RUN hors
-```
-
-<Note>
-En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter. En pointillés : hors périmètre du projet. Les flèches nommées « Go to… » sont les portes : le moment où l'on décide de passer, ou non, à la phase suivante. La Technical validation court de Discovery à Definition.
-</Note>
-
-Cliquez sur une étape pour voir ce qu'elle contient et les articles liés.
-
-<AccordionGroup>
-  <Accordion title="Discovery · Problem validation">
-    Vérifier que le problème existe et qu'il compte pour la cible.
-
-    - **Démarrer** · IA utile · [Démarrer un projet avec l'IA](/bases/demarrer)
-    - **Recherche et veille** · IA utile · [Recherche et veille](/activites/recherche-et-veille)
-    - **Entretiens et synthèse** · IA utile pour transcrire et croiser, pas pour mener l'entretien · [Entretiens et synthèse](/activites/entretiens-et-synthese)
-  </Accordion>
-  <Accordion title="Discovery · Solution validation">
-    Vérifier que la solution intéresse la cible.
-
-    - **Idéation** · sans IA · [Idéation](/activites/ideation)
-    - **Développer un concept** · IA utile, si elle questionne au lieu d'interpréter · [Développer un concept](/activites/developper-un-concept)
-  </Accordion>
-  <Accordion title="Discovery et Definition · Technical validation">
-    Vérifier que la solution est faisable techniquement.
-
-    - **Cadrer un prototype**, pour la partie contraintes techniques · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
-  </Accordion>
-  <Accordion title="Definition · Business validation">
-    Construire une première version de la solution et vérifier qu'elle tient.
-
-    - **Cadrer un prototype** · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
-    - **Prototyper** · IA utile · [Prototypes et artefacts](/activites/prototypes-et-artefacts)
-  </Accordion>
-  <Accordion title="Product development (début)">
-    Tester la première version avec la cible.
-
-    - **Tester** · À compléter · [Tester](/activites/tester)
-  </Accordion>
-  <Accordion title="À chaque porte">
-    - **Présenter** · IA utile · [Présenter](/activites/presenter)
-  </Accordion>
-  <Accordion title="Run">
-    Hors périmètre du projet. Cette phase couvre le déploiement du produit et son suivi.
-  </Accordion>
-</AccordionGroup>
-
-## Comment lire cette documentation
-
-Les articles sont rangés en quatre catégories. Chacun commence par une fiche : les étapes où il sert, si l'IA y est utile, ses thèmes et son temps de lecture.
-
-<CardGroup cols={2}>
-  <Card title="1. Les bases" href="/bases/demarrer">
-    Démarrer, choisir son IA, structurer un prompt.
-  </Card>
-  <Card title="2. Travailler avec l'IA" href="/methode/espace-de-travail">
-    L'espace de travail, le contexte, la critique, la sobriété, le travail en équipe.
-  </Card>
-  <Card title="3. Par activité" href="/activites/recherche-et-veille">
-    De la recherche à la présentation, ce que l'IA apporte à chaque étape.
-  </Card>
-  <Card title="4. Ressources" href="/ressources/modeles-de-prompts">
-    Modèles de prompts, fiches types, glossaire.
-  </Card>
-</CardGroup>
-
-Chaque article suit le même plan : à quoi ça sert, quand l'utiliser, comment faire, un exemple, ce qu'il faut éviter. Le texte est général ; l'exemple, tiré d'un projet réel, est placé à part dans un encadré grisé.
+<div className="ia-sec">
+  <h2>Le cycle produit, phase par phase</h2>
+  <p className="ia-lead">Survolez une phase pour voir les articles utiles à ce moment du projet.</p>
+  <div className="ia-phases">
+    <div className="ia-phase" tabIndex={0}>
+      <span className="ia-gate">Go to Discover</span><h3>Discovery</h3>
+      <p>Explorer le sujet, comprendre les usages et les irritants.</p>
+      <div className="ia-links">
+        <a href="/activites/recherche-et-veille">Recherche et veille</a>
+        <a href="/activites/entretiens-et-synthese">Entretiens et synthèse</a>
+        <a href="/activites/ideation">Idéation</a>
+        <a href="/activites/presenter">Présenter</a>
+      </div>
+    </div>
+    <div className="ia-phase" tabIndex={0}>
+      <span className="ia-gate">Go to Explore</span><h3>Definition</h3>
+      <p>Choisir un concept, cadrer et prototyper un premier MVP.</p>
+      <div className="ia-links">
+        <a href="/activites/developper-un-concept">Développer un concept</a>
+        <a href="/activites/cadrer-un-prototype">Cadrer un prototype : réel ou simulé</a>
+        <a href="/activites/prototypes-et-artefacts">Prototypes et artefacts</a>
+        <a href="/activites/presenter">Présenter</a>
+      </div>
+    </div>
+    <div className="ia-phase" tabIndex={0}>
+      <span className="ia-gate">Go to Build</span><h3>Development</h3>
+      <p>Construire, tester avec de vraies personnes, itérer.</p>
+      <div className="ia-links">
+        <a href="/activites/prototypes-et-artefacts">Prototypes et artefacts</a>
+        <a href="/activites/tester">Tester</a>
+      </div>
+    </div>
+    <div className="ia-phase ia-off">
+      <span className="ia-gate">Go to Launch</span><h3>Run</h3>
+      <p>Déployer, suivre les usages, garder ou arrêter.</p>
+      <div className="ia-links"><span>Hors du périmètre de ce guide.</span></div>
+    </div>
+  </div>
+  <p className="ia-across">Utiles dans toutes les phases :{" "} <a href="/bases/demarrer">Démarrer un projet avec l'IA</a> <a href="/methode/espace-de-travail">Créer son espace de travail IA</a> <a href="/methode/faire-poser-les-questions">Faire poser les questions par l'IA</a> <a href="/methode/passer-le-contexte">Passer le contexte d'une IA à l'autre</a> <a href="/methode/critiquer-et-verifier">Critiquer et vérifier ce que l'IA produit</a> <a href="/methode/quand-ne-pas-utiliser-l-ia">Savoir quand ne pas utiliser l'IA</a> <a href="/methode/sobriete">La sobriété</a> <a href="/methode/travailler-en-equipe">Travailler en équipe avec l'IA</a> </p>
+</div>

@@ -11,7 +11,7 @@ Les exemples viennent d'un projet mené avec Orange, de septembre à décembre 2
 
 ## Un projet type, étape par étape
 
-La frise suit le cycle de vie produit d'Orange. Le projet couvre la phase **Discovery** : vérifier que le problème existe, puis que la solution intéresse la cible. Les phases suivantes sont hors périmètre. Chaque étape indique si l'IA y est utile ou non.
+La frise suit le cycle de vie produit d'Orange. Le projet couvre les phases **Discovery** et **Definition**, et le début de **Product development**. Le Run est hors périmètre. Chaque étape indique si l'IA y est utile ou non.
 
 ```mermaid
 flowchart LR
@@ -22,58 +22,77 @@ flowchart LR
       P1["Démarrer"] --> P2["Recherche et veille"] --> P3["Entretiens et synthèse"]
     end
     subgraph S["Solution validation"]
-      S1["Idéation"] --> S2["Développer un concept"] --> S3["Cadrer un prototype"] --> S4["Prototyper"] --> S5["Tester"] --> S6["Présenter"]
-    end
-    subgraph T["Technical validation"]
-      T1["À compléter"]
+      S1["Idéation"] --> S2["Développer un concept"]
     end
     P --> S
-    S --> T
   end
-  DISC -->|Go to Explore| DEF["Definition"]
-  DEF -->|Go to Build| DEV["Product development"]
+  subgraph DEF["Definition"]
+    direction LR
+    subgraph B["Business validation"]
+      B1["Cadrer un prototype"] --> B2["Prototyper"]
+    end
+  end
+  subgraph DEV["Product development (début)"]
+    D1["Tester"]
+  end
+  T["Technical validation<br/>Cadrer un prototype"]
+  DISC -->|Go to Explore| DEF
+  DEF -->|Go to Build| DEV
   DEV -->|Go to Launch| RUN["Run"]
+  DISC -.- T
+  T -.- DEF
+  X["Présenter, à chaque porte"]
   classDef ia fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
   classDef sansia fill:#FFFFFF,stroke:#0F0F0F,color:#0F0F0F
   classDef vide fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C
   classDef hors fill:#F3F3F1,stroke:#8C8C8C,color:#8C8C8C,stroke-dasharray:4 3
-  class P1,P2,P3,S2,S3,S4,S6 ia
+  class P1,P2,P3,S2,B1,B2,T,X ia
   class I,S1 sansia
-  class S5,T1 vide
-  class DEF,DEV,RUN hors
+  class D1 vide
+  class RUN hors
 ```
 
 <Note>
-En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter. En pointillés : hors périmètre du projet. Les flèches nommées « Go to… » sont les portes : le moment où l'on décide de passer, ou non, à la phase suivante.
+En orange : l'IA est utile. En blanc : l'étape se fait sans IA. En gris : à compléter. En pointillés : hors périmètre du projet. Les flèches nommées « Go to… » sont les portes : le moment où l'on décide de passer, ou non, à la phase suivante. La Technical validation court de Discovery à Definition.
 </Note>
 
 Cliquez sur une étape pour voir ce qu'elle contient et les articles liés.
 
 <AccordionGroup>
-  <Accordion title="Problem validation">
+  <Accordion title="Discovery · Problem validation">
     Vérifier que le problème existe et qu'il compte pour la cible.
 
     - **Démarrer** · IA utile · [Démarrer un projet avec l'IA](/bases/demarrer)
     - **Recherche et veille** · IA utile · [Recherche et veille](/activites/recherche-et-veille)
     - **Entretiens et synthèse** · IA utile pour transcrire et croiser, pas pour mener l'entretien · [Entretiens et synthèse](/activites/entretiens-et-synthese)
   </Accordion>
-  <Accordion title="Solution validation">
-    Vérifier que la solution intéresse la cible, avec des maquettes rapides.
+  <Accordion title="Discovery · Solution validation">
+    Vérifier que la solution intéresse la cible.
 
     - **Idéation** · sans IA · [Idéation](/activites/ideation)
     - **Développer un concept** · IA utile, si elle questionne au lieu d'interpréter · [Développer un concept](/activites/developper-un-concept)
-    - **Cadrer un prototype** · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
-    - **Prototyper** · IA utile · [Prototypes et artefacts](/activites/prototypes-et-artefacts)
-    - **Tester** · À compléter · [Tester](/activites/tester)
-    - **Présenter** · IA utile · [Présenter](/activites/presenter)
   </Accordion>
-  <Accordion title="Technical validation">
+  <Accordion title="Discovery et Definition · Technical validation">
     Vérifier que la solution est faisable techniquement.
 
-    À compléter.
+    - **Cadrer un prototype**, pour la partie contraintes techniques · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
   </Accordion>
-  <Accordion title="Definition, Product development, Run">
-    Hors périmètre du projet. Ces phases couvrent la validation du modèle économique, la construction du produit, puis son déploiement et son suivi.
+  <Accordion title="Definition · Business validation">
+    Construire une première version de la solution et vérifier qu'elle tient.
+
+    - **Cadrer un prototype** · IA utile · [Cadrer un prototype](/activites/cadrer-un-prototype)
+    - **Prototyper** · IA utile · [Prototypes et artefacts](/activites/prototypes-et-artefacts)
+  </Accordion>
+  <Accordion title="Product development (début)">
+    Tester la première version avec la cible.
+
+    - **Tester** · À compléter · [Tester](/activites/tester)
+  </Accordion>
+  <Accordion title="À chaque porte">
+    - **Présenter** · IA utile · [Présenter](/activites/presenter)
+  </Accordion>
+  <Accordion title="Run">
+    Hors périmètre du projet. Cette phase couvre le déploiement du produit et son suivi.
   </Accordion>
 </AccordionGroup>
 

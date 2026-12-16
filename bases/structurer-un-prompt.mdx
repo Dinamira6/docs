@@ -27,21 +27,31 @@ Il n'y a pas de prompt parfait. Ce qui suit est un exemple de structure, pas une
 
 Un prompt en 12 briques : les quatre premières disent à l'IA d'où l'on part, les huit suivantes cadrent ce qu'elle doit produire.
 
-```mermaid
-flowchart LR
-  subgraph C["Contexte"]
-    C1["1 Historique"] --> C2["2 Retour critique"] --> C3["3 Matière brute"] --> C4["4 Consigne de tri"]
-  end
-  subgraph K["Cadre"]
-    K1["5 Objectif"] --> K2["6 Pourquoi"] --> K3["7 Références"] --> K4["8 États"]
-    K4 --> K5["9 Cas d'usage"] --> K6["10 Contraintes"] --> K7["11 Direction artistique"] --> K8["12 Points ouverts"]
-  end
-  C --> K
-  classDef ctx fill:#0F0F0F,stroke:#0F0F0F,color:#FFFFFF
-  classDef cad fill:#FF5A20,stroke:#FF5A20,color:#FFFFFF
-  class C1,C2,C3,C4 ctx
-  class K1,K2,K3,K4,K5,K6,K7,K8 cad
-```
+<div className="ia-pm" role="figure" aria-label="Les 12 briques d'un prompt : 4 de contexte, puis 8 de cadre">
+  <div className="ia-pm-col ia-pm-ctx">
+    <p className="ia-pm-h"><strong>Contexte</strong><span>d'où l'on part</span></p>
+    <ol>
+    <li><span className="ia-pm-n">1</span>Historique</li>
+    <li><span className="ia-pm-n">2</span>Retour critique</li>
+    <li><span className="ia-pm-n">3</span>Matière brute</li>
+    <li><span className="ia-pm-n">4</span>Consigne de tri</li>
+    </ol>
+  </div>
+  <div className="ia-pm-arrow" aria-hidden="true">→</div>
+  <div className="ia-pm-col ia-pm-cad">
+    <p className="ia-pm-h"><strong>Cadre</strong><span>ce qu'elle doit produire</span></p>
+    <ol>
+    <li><span className="ia-pm-n">5</span>Objectif</li>
+    <li><span className="ia-pm-n">6</span>Pourquoi</li>
+    <li><span className="ia-pm-n">7</span>Références</li>
+    <li><span className="ia-pm-n">8</span>États</li>
+    <li><span className="ia-pm-n">9</span>Cas d'usage</li>
+    <li><span className="ia-pm-n">10</span>Contraintes</li>
+    <li><span className="ia-pm-n">11</span>Direction artistique</li>
+    <li><span className="ia-pm-n">12</span>Points ouverts</li>
+    </ol>
+  </div>
+</div>
 
 | # | Brique | Ce qu'on y met | Rôle pour l'IA |
 | --- | --- | --- | --- |
